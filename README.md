@@ -3,7 +3,7 @@
 > A bilingual narration web app of Cao Xueqin's masterpiece (曹雪芹《紅樓夢》),
 > designed for high school graduates in both English and 简体中文.
 
-**🔴 [👉 Live Demo on GitHub Pages](https://PimplesOnNose.github.io/dream-of-the-red-chamber/)**
+**[🔴 Live Demo on GitHub Pages](https://pimplesonnose.github.io/dream-of-the-red-chamber/)**
 
 ---
 
