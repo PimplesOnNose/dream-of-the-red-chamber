@@ -1,1 +1,3 @@
-assets/audio/*.mp3\nassets/images/*.png\n*.mp3\n*.png\n
+node_modules/
+.git/
+.DS_Store
