@@ -1,0 +1,121 @@
+{
+  "meta": {
+    "title_en": "Dream of the Red Chamber",
+    "title_zh": "紅樓夢",
+    "author": "Cao Xueqin 曹雪芹",
+    "era": "Qing Dynasty, c. 1750",
+    "voice_en": "en-US-ChristopherNeural",
+    "voice_zh": "zh-CN-XiaoxiaoNeural",
+    "rate_zh": "-5%"
+  },
+  "beats": [
+    {
+      "id": 1,
+      "title_en": "The Stone's Wish",
+      "title_zh": "石頭的願望",
+      "image_prompt": "A mystical gongbi painting on aged silk: a colossal luminous green stone rests upon a cloud-pierced mountain peak under a vast sky, watched by two silent monk and daoist figures below, mist curling around the summit, soft mineral pigments in jade-green and celadon, Qing dynasty encyclopedia illustration style, fine linework, ample negative space, no text",
+      "image_seed": 10101,
+      "en": "Before the story of men begins, there is the story of a stone. Ages before the Qing dynasty, when the goddess Nüwa mended the sky with molten rock, she left one great boulder unused — a stone possessed of consciousness and longing. One day a Buddhist monk and a Taoist priest pass by, and the Stone begs them to carry it into the world of red dust, the realm of human joy and sorrow. They agree, and the Stone is reborn as a child — Jia Baoyu, heir to one of the wealthiest families in the capital. Born with a luminous jade in his mouth, Baoyu is fated to live a life of extraordinary privilege and extraordinary pain. The novel opens not in the mortal world, however, but in the Land of Illusion — a dream-vision that will recur throughout, in which the Stone glimpses the destinies of dozens of women whose lives are bound to his.",
+      "zh": "在人間的故事開始之前，先有一塊石頭的故事。遠在清代之前，當女媧以熔岩補天之時，遺下一塊巨石——覺悟靈通、懷抱大願。一日，一位僧人與一道士路过，石頭便懇求他們帶自己进入紅塵，去領略人間的歡喜與悲哀。二人應允，石頭遂投胎為賈寶玉——都城中最顯赫家族的继承人。寶玉含玉而生，命定享有無上尊榮，亦將承受無比苦痛。然而小說並非從塵世開篇，而是始於「太虛幻境」——一座夢中之境，日後將反覆顯現，預示無數與寶玉命運相繫的女子的歸宿。"
+    },
+    {
+      "id": 2,
+      "title_en": "Truth and Illusion",
+      "title_zh": "真假之間",
+      "image_prompt": "A misty gongbi silk scroll painting: a scholar in worn robes kneels by a roadside shrine at dusk beside a withered plum tree, a young girl walking away into white mist with a bundle, soft ink-wash tones of eyebrow-ink and moonlight, Qing dynasty genre illustration, fine stippled brushwork, dreamlike atmosphere, no text",
+      "image_seed": 20202,
+      "en": "In a village south of the capital lives Zhen Shiyin, a cultured gentleman who has fallen on hard times. One afternoon, walking home through autumn mist, he hears anguished weeping from a ruined shrine. A woman appears — ghostly, beautiful, in mourning dress — and tells him her sufferings before vanishing. Dazed, Zhen returns home to find that his own young daughter has wandered off and cannot be found. Heartbroken, he sells his house and leaves the district, knowing nothing of what will become of her. The novel's prologue reveals the key: Zhen (甄) sounds like the word for 'real,' and Jia (賈) sounds like 'false.' The Zhen family is the real-world mirror of the Jia family. The Stone has entered the world as a fiction of itself. From this opening the novel insists on a single, haunting question that will shadow every chapter: if all we touch turns to dream, what is real?",
+      "zh": "都城郊外，有个落難的读书人甄士隱。一日秋霧中，他聽見破廟傳來淒厲痛哭——一位身披白衣的女子現身，訴盡悲苦後消散。甄士隱回到家，卻发现幼女已失蹤。他萬念俱灰，變卖家產，從此離去。小說楔子揭開謎底：甄同「真」，賈同「假」。甄家是賈家在塵世的鏡像。石頭以自身的虛構走入人間。從此刻起，小說反覆追問：若萬象皆為夢，何者為真？"
+    },
+    {
+      "id": 3,
+      "title_en": "A Cousin Comes to Stay",
+      "title_zh": "黛玉進賈府",
+      "image_prompt": "An intimate gongbi painting: a slender pale young girl in white mourning robes enters a grand courtyard through a carved moon-gate, an elderly dowager in rich silks kneels to embrace her, other women and servants watching in the corridor beyond, soft mineral pigments of lotus-root pink and sky-blue, fine ink outlines, Song dynasty illustration style, human warmth in restrained palette, no text",
+      "image_seed": 30303,
+      "en": "Lin Daiyu is twelve years old when her mother dies. Her father, an official in distant Yangzhou, has no choice but to send her to live with her mother's family — the great Jia household in the capital. Daiyu has no father, no brothers; what remains of her health is fragile. She steps through the gates of the Rongguo House into a world she does not know, watched over by her grandmother, the Matriarch, who has waited years for this visit. Daiyu is beautiful, sharp-tongued, argumentative — and the moment she meets her cousin Jia Baoyu, something stirs between them that neither is old enough to name. Baoyu sees at once that she is not like the polished, correct young kinswomen he is accustomed to. She is real — in a world of ceremony, she is the only person in his life who speaks honestly. They become playmates, then confidantes, then the closest of companions.",
+      "zh": "林黛玉十二歲時，母親病逝。父親林如海遠在揚州為官，只得將女兒送往外祖母家——都城中的賈府。黛玉無姊妹兄弟，體弱多病，穿過榮國府的大門，進入一個陌生的世界。賈母盼了多年，終於接回外孫女。黛玉才貌出眾，言語鋒利、不肯屈就。初見表哥賈寶玉，兩人心中皆有所動，隻是年齡尚小，難以名狀。寶玉見她與眾不同——在滿是禮節的世界裡，黛玉是他唯一敢說真話的人。二人終成知己、至交。"
+    },
+    {
+      "id": 4,
+      "title_en": "Baoyu's Dream",
+      "title_zh": "寶玉入夢",
+      "image_prompt": "A dreamlike gongbi vision: a young man in white silk sleeps on a carved jade bed in a crimson chamber, a beautiful woman's face dissolves into flower petals drifting upward, the Land of Illusion architecture visible through a silk screen, mineral pigments of cinnabar red and indigo ink, Qing dynasty fantasy illustration, fine detail, ethereal atmosphere, no text",
+      "image_seed": 40404,
+      "en": "In his fifteenth year, Baoyu visits his cousin Qin Keqing and falls asleep in her chamber — a room fragrant and opulent, hung with scrolls of lovers and painted with scenes from mythology. In his dream he is led into the Land of Illusion, where a fairy called the Crimson Pearl shows him a register of the Twelve Beauties of Jinling, each with her fate already inscribed. He sees their greatness and their ruin written down in advance. One woman sings him a song whose burden is the transience of beauty and the meaninglessness of worldly ambition. He wakes confused and weeping. The dream changes nothing that day, but everything afterward acquires the quality of a vision half-remembered: every laugh will afterward feel sad, every gathering colored by the knowledge that it cannot last. The novel has told you, in its very first pages, that all of this is already over.",
+      "zh": "寶玉十五歲時，到表姊秦可卿房中歇息，在雕花玉榻上沉沉睡去。夢中一位仙女——警幻仙姑——領他進入了太虛幻境。這裡列著金陵十二釵的冊子，每人的命運早已書寫成文。一位女子為他歌唱，歌詞說：繁華易散，名利皆空。醒來時他淚流滿面。此後，每一次歡聚都籠罩著離散的預感。小說在第一回就告訴我們：這一切早已結束。"
+    },
+    {
+      "id": 5,
+      "title_en": "The Grand View Garden",
+      "title_zh": "大觀園",
+      "image_prompt": "A panoramic gongbi landscape painting: an imperial garden on a summer's day, winding covered walkways over lotus ponds, pavilions nestled in bamboo groves, young figures in colorful robes strolling beneath flowering crabapple trees, mineral pigments in sky-blue and green, Qing dynasty court painting style, wide horizontal composition, no text",
+      "image_seed": 50505,
+      "en": "The Jia family reaches the height of its glory when one of its daughters is raised to Imperial Consort. To receive her on a royal visit, the family builds an extraordinary garden — the Daguanyuan, or Grand View Garden — miles of landscaped grounds with waterside pavilions, bamboo groves, rockeries, and halls named after poetic verse. When the garden is complete, the Emperor's sister tours it, three thousand servants line the paths, and for one golden day the Jia family seems to hold the world in its hands. For Baoyu and his cousins, the Grand View Garden becomes a world apart — a republic of young women who write poetry together, quarrel over verses, and make plans that have no reckoning with the world beyond the walls. Daiyu and Baochai, along with ten other young women of the household, are established as the Twelve Beauties of Jinling. The garden is at once their paradise and their prison.",
+      "zh": "賈家女兒賈元春晉陞為皇妃，聲望登頂。為迎接貴妃省親，家族修建了宏偉的大觀園——曲水環繞，竹林掩映，亭台樓閣隨處是詩意。元春遊園當日，三千僕人列道，賈家聲勢一時無兩。寶玉與眾姐妹在大觀園中結成一個詩意的共和國———吟詩、競句、籌劃未來，不為牆外的風雨所動。黛玉、寶釵等十二位女子並稱「金陵十二釵」。大觀園是她們的樂園，亦是她们的牢籠。"
+    },
+    {
+      "id": 6,
+      "title_en": "The Poetry Club",
+      "title_zh": "海棠詩社",
+      "image_prompt": "A refined gongbi scene: five young women in flowing Song-dynasty style robes seated around a low table in a waterside pavilion, one poised with a brush over paper, scrolls and inkstones scattered, fallen crabapple petals on the table and floor, mineral pigments in celadon and lotus-root pink, fine brushwork, scholarly elegance, no text",
+      "image_seed": 60606,
+      "en": "Baoyu's energy and his cousins' intelligence find a channel at last: a poetry society, founded by Grandmother Jia's grandniece Shi Xiangyun, and named after its first gathering beneath the crabapple trees. Each meeting has a theme. Each young woman composes verses that astonish the others. Baoyu's male education has been uneven at best, and he knows his verses are unremarkable beside Daiyu's cutting wit or Baochai's elegant discipline. What he does bring is an ear for beauty and a loyalty to his friends that his world rarely rewards. The Poetry Club is the most sustainedly happy section of the novel. Laughter echoes through the pavilions. But in every competition, Cao Xueqin drops hints — a poem here that hints at bereavement, a quotation there borrowed from a funeral ode. Beauty and grief arrive hand in hand in the House of Jia.",
+      "zh": "寶玉與眾姐妹終於找到了出口——海棠詩社。由史湘雲首倡，眾人以菊花、螃蟹、柳絮為題，各顯才情。寶玉的詩才遠遜黛玉之靈動、寶釵之端庄，但他有一顆賞美之心與一份難得的真誠。詩社是小說中最明媚的篇章，笑声迴盪亭台之間。然而曹雪芹每每在歡聚之處埋下哀傷之筆——一首詩暗示喪親，一句詞借用輓歌。美與悲，在賈府從來同行。"
+    },
+    {
+      "id": 7,
+      "title_en": "Burial of the Blossoms",
+      "title_zh": "黛玉葬花",
+      "image_prompt": "The most iconic scene of the novel in gongbi style: a slender young poet in white carries a silk sack and a flower hoe through a garden path at dusk, cherry blossoms and peony petals swirling around her, her face is turned down in grief and rapture, soft mineral pigments in sky-blue and lotus-root pink against aged silk texture, Qing dynasty illustration, poetic melancholy, no text",
+      "image_seed": 70707,
+      "en": "Spring is ending. The fallen petals offend Daiyu — their careless scattering is a cruelty she cannot bear. She steals away to the garden with a flower hoe and a silk bag, gathering the petals one by one, burying them in a fragrant mound. She has come to love the blossoms more than any living person, because the blossoms will not betray her. This scene — Daiyu zang hua, Burial of the Blossoms — is the most reproduced and most beloved moment in the book. It is also the moment when Daiyu gives herself a voice for the first time, composing a song to the petals that begins: 'I bury the flowers, and the flowers bury me.' She will die young. The reader knows it. Baoyu knows it, dimly. Only Daiyu seems determined to sing of it.",
+      "zh": "春將盡，落花滿地。黛玉不忍花瓣飄零被踐踏，偷偷攜花鋤與錦囊入園，一一收殮花瓣，葬於花塚。她愛這花勝於愛任何人，因為花不會負她。此為「黛玉葬花」——小說中最膾炙人口的場景。她為花吟唱：『花謝花飛花滿天，紅消香斷有誰憐？』她將早逝。讀者知道，寶玉隱隱知道。唯有黛玉決意將之唱出。"
+    },
+    {
+      "id": 8,
+      "title_en": "Sister Feng Runs the House",
+      "title_zh": "熙鳳理家",
+      "image_prompt": "A commanding gongbi figure portrait: a sharp-featured woman in luxurious but severe formal robes sits behind a lacquer desk piled with account books, servants bowing before her, her right hand raised mid-command, the atmosphere is bureaucratic and tense, pigment palette of aged tea and ink-wash, Qing dynasty portrait style, fine brushwork, psychological intensity, no text",
+      "image_seed": 80808,
+      "en": "Nobody runs the Rongguo House but Wang Xifeng — baucaller, poet, account-keeper, judge, and executioner. Xifeng is by turns hilarious and terrifying: she jokes with Grandmother Jia until the room shakes with laughter, then silently arranges for a servant who has displeased her to be beaten beyond endurance. Under her direction the household runs on a system of secret loans at extortionate interest — money borrowed from the family treasury and lent out for her own profit. Every month the estate grows a little poorer and Xifeng a little richer. She is incapable of imagining that the Jia fortune might end. Readers know it is already ending. Xifeng is therefore the most tragicomic figure in the novel — powerful and blind, witty and cruel, the manager of a world that is using her as much as she uses it.",
+      "zh": "榮國府的大小事務，全由王熙鳳一人把持——管家、理財、斷案、行刑，無所不包。她能說會道，令人敬畏，也令人發懼。在她的打理下，家族錢財漸漸轉入私囊，月月放印子錢，府中愈發虛空。她无法想象賈家會敗落，而讀者早已看見結局。熙鳳是小說中最悲劇的人物——有权而無知，聰明而殘忍，管理著一個正在耗損她的世界。"
+    },
+    {
+      "id": 9,
+      "title_en": "The Father's Cane",
+      "title_zh": "寶玉挨打",
+      "image_prompt": "A dramatic gongbi scene in a Confucian scholar's study: an older stern official in black robes raises a bamboo cane over a young man in white who kneels unresisting on the floor, inkstone and scrolls toppling from a table, servants frozen at the doorway in terror, tones of aged tea and dark ink, Qing dynasty narrative illustration, tense composition, fine cross-hatching, no text",
+      "image_seed": 90909,
+      "en": "Jia Baoyu's father Jia Zheng is a stern Confucian scholar who cannot understand his son. Baoyu reads romances and poetry instead of the examination classics; he weeps over fallen petals instead of studying for office; he treats every servant as his equal and every poor stranger as his brother. When gossip reaches the household that Baoyu has been consorting with an actor and consorting with women of low degree — rumors stoked by a resentful concubine — Jia Zheng explodes. He beats Baoyu savagely with a bamboo cane until Baoyu's back is a ruin of bleeding stripes. Servants carry him back to his rooms unconscious. For three days he drifts between life and death. The beating is the novel's great rupture. It can never be quite spoken of again. Daiyu arrives to care for him weeping; for a moment before they separate, she holds his eyes with hers — and lets him see what he means to her.",
+      "zh": "賈政是嚴苛的儒家學者，無法理解兒子。寶玉不讀科舉之書，只讀傳奇詩詞；不追求功名，只憐惜落花；對僕人寬厚，對貧者以兄弟相待。當謠言傳來——有人誣衊寶玉與優伶、下賤之人有染——庶母趙姨娘更從中挑撥，賈政憤而親手持板毒打寶玉，直至血肉模糊。三日夜昏迷不醒。黛玉前來照料，淚如雨下。那一日二人相對無言，目光交匯——彼此交出了從未有過的心意。"
+    },
+    {
+      "id": 10,
+      "title_en": "A Marriage of Illusions",
+      "title_zh": "掉包計",
+      "image_prompt": "A tragic gongbi wedding scene by lanternlight: a veiled bride in red gold embroidery is led by two attendants through a shadowed corridor, a lonely sick girl sits alone by a window catching falling snowflakes on a handkerchief, deep cinnabar red contrasted with cold blue, Qing dynasty theatrical illustration style, fine brushwork, emotional dualism, no text",
+      "image_seed": 101010,
+      "en": "The family's debts are mounting and Lady Wang has decided: Baoyu must marry Xue Baochai, whose quiet virtue and family wealth offer salvation. To secure him against the one person he truly loves — the sickly, unpredictable Daiyu — Lady Wang authorizes a scheme. On the wedding day, Baoyu is told he is marrying Daiyu. When the veil is lifted in the bridal chamber, the face beneath it is Baochai's. Daiyu, meanwhile, summons Baochai once and listens to her explanation with silent courtesy. That night, coughing blood into her handkerchief, Daiyu burns the poems she has written for Baoyu and dies — alone, before either of them can see her. She is nineteen years old. The deceived marriage leaves Baoyu bewildered, then bitter. Years will pass before he stops visiting Daiyu's empty rooms.",
+      "zh": "債務纏身，王夫人定下計策：寶玉娶薛寶釵，端庄富貴，或可挽救家族。為斷絕寶玉與黛玉之情，她定下掉包之計。洞房之夜，寶玉掀開蓋頭——卻見寶釵的臉。黛玉當夜焚毀詩稿，咳血而亡，年僅十九。新婚只換來寶玉的惘然與憤懣。往後數年，他仍常去黛玉空室。"
+    },
+    {
+      "id": 11,
+      "title_en": "The Fall of the House of Jia",
+      "title_zh": "賈府被抄",
+      "image_prompt": "A sweeping gongbi tableau of social collapse at dawn: a once-grand courtyard partially in shadow, servants carrying bundled cloth bundles through a broken gate, imperial soldiers with spears posted at the entryway, the composition shows grandeur giving way to ruin, mineral pigments in aged tea and ink-wash with muted reds, Qing dynasty historical painting style, wide panoramic format, fine stippled linework, no text",
+      "image_seed": 111011,
+      "en": "The reasons for the Jia family's ruin are many: years of expenditure that outran income, Xifeng's secret profiteering that came close to embezzlement, Baoyu's refusal to pursue the examinations that would have sustained the family's prestige, and, above all, an Imperial edict. One morning the household wakes to find the compound surrounded by soldiers. The Emperor has ordered the confiscation of the family's property and the arrest of Jia She, the elder branch head. Within weeks the silver is gone, the lands are seized, the servants dismissed. Grandmother Jia, the Matriarch, distributes her life-savings among the family and dies a few days later. Baoyu's poetry friends scatter. The young women of the Twelve Beauties — married off, sold, widowed, or dead — are scattered across the empire. The Grand View Garden, built to honor an Imperial Consort, echoes with empty footsteps.",
+      "zh": "賈府之敗由來已久：入不敷出、熙鳳放債積弊、寶玉不肯科考，乃至皇上的一道聖旨。一日清晨，compound被官兵包圍，家產抄沒，賈赦被捕。數周之內，白銀散盡，田園充公，僕人遣散。賈母散盡積蓄，數日後去世。十二釵或嫁、或賣、或寡、或亡，星散四方。大觀園中，空餘腳步回聲。"
+    },
+    {
+      "id": 12,
+      "title_en": "Awakening",
+      "title_zh": "白茫茫大地真乾淨",
+      "image_prompt": "A haunting gongbi final scene at dusk: a barefoot young man in a simple robe walks through deep snow away from the viewer, a vast white landscape behind him, no buildings remain, only two small distant figures — a Buddhist monk and a Taoist priest — standing in a copse of bare trees watching, mineral pigments of indigo and snow-white on aged silk, Qing dynasty landscape painting style, fine misty brushwork, spiritual stillness, no text",
+      "image_seed": 121212,
+      "en": "When the trial is over and the family has been reduced to penury, Jia Baoyu simply walks out. One night he leaves the ruined compound barefoot through the snow, carrying nothing, accompanied only by a madman singing a nonsense song. His father thinks him dead or mad. His mother weeps. The novel's final image is a vast white landscape — snow has covered the city — and beside a naked stone two figures stand watching Baoyu go: the Buddhist monk and the Taoist priest from the opening pages, come to reclaim the Stone. The novel has returned to where it began. The couplet on the archway foretold it all along: truth becomes fiction, fiction becomes truth, and in the end the only thing remaining is the white emptiness of snow on the ground. 'A red dust dream,' Baoyu's father whispers, and the snow keeps falling.",
+      "zh": "抄家之後，賈寶玉一夜之間離去，赤足踏雪而去，隻身隨一瘋子歌行。父親以為他已瘋或已死，母亲哀痛欲絕。小說的最終畫面是白茫茫大地——大雪覆蓋了整座城。石頭旁，開篇的僧人与道士現身，要接回那塊石頭。一切回到起點。對聯早已預言：真作假時假亦真，無為有處有還無。最後只剩下潔白的大雪。"
+    }
+  ]
+}

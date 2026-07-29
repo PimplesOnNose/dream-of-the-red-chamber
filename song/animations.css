@@ -1,0 +1,63 @@
+/* ═══════════════════════════════════════════
+   SONG DESIGN SYSTEM — Animations
+   宋设计系统 · 动画
+   ═══════════════════════════════════════════ */
+
+@keyframes sg-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+.sg-float { animation: sg-float 8s ease-in-out infinite; }
+.sg-float--delayed { animation: sg-float 8s ease-in-out 5s infinite; }
+
+@keyframes sg-shimmer {
+  0% { left: -100%; }
+  100% { left: 100%; }
+}
+
+@keyframes sg-scroll-bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(6px); }
+}
+
+@keyframes sg-fade-in {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.sg-fade-in {
+  animation: sg-fade-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ─── Scroll Reveal ─── */
+.sg-reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sg-reveal.revealed,
+.sg-reveal--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ─── Equalizer animation ─── */
+@keyframes sg-eq {
+  0%, 100% { height: 3px; }
+  50% { height: 12px; }
+}
+
+.sg-eq-animate .sg-equalizer__bar {
+  animation: sg-eq 0.8s ease-in-out infinite alternate;
+}
+
+/* ─── Reduced Motion ─── */
+@media (prefers-reduced-motion: reduce) {
+  .sg-float, .sg-float--delayed, .sg-hero__scroll {
+    animation: none !important;
+  }
+  .sg-reveal { opacity: 1; transform: none; }
+  .sg-progress__bar--shimmer::after { animation: none; }
+}

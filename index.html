@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dream of the Red Chamber · 紅樓夢</title>
+  <meta name="description" content="A bilingual narration of Cao Xueqin's Dream of the Red Chamber (紅樓夢) for high school graduates.">
+
+  <!-- Song Dynasty Design System -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600&family=Ma+Shan+Zheng&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="song/song.css">
+
+  <style>
+    /* ─── Novel-specific overrides on top of Song system ─────────────────── */
+    :root {
+      --honglou-red: #8B2E2E;
+      --page-gap: 0px;
+    }
+
+    /* Cover */
+    .cover-wrap {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .cover-wrap .cover-img {
+      width: min(640px, 92vw);
+      max-height: 52vh;
+      object-fit: cover;
+      border-radius: 4px;
+      box-shadow: var(--sg-shadow-card);
+      margin-bottom: 2.5rem;
+      border: 1px solid var(--sg-border);
+    }
+    .cover-seal {
+      display: inline-block;
+      border: 3px solid var(--honglou-red);
+      color: var(--honglou-red);
+      padding: .25rem .8rem;
+      font-family: 'Ma Shan Zheng', serif;
+      font-size: 1rem;
+      letter-spacing: .3em;
+      transform: rotate(-4deg);
+      margin-bottom: 1.2rem;
+      opacity: .85;
+    }
+    .cover-title-zh {
+      font-family: 'Ma Shan Zheng', 'ZCOOL XiaoWei', serif;
+      font-size: clamp(3rem, 8vw, 6.5rem);
+      color: var(--honglou-red);
+      line-height: 1.1;
+      letter-spacing: .08em;
+      margin-bottom: .4rem;
+    }
+    .cover-title-en {
+      font-family: 'ZCOOL XiaoWei', serif;
+      font-size: clamp(.9rem, 2vw, 1.25rem);
+      color: var(--sg-ink-wash);
+      letter-spacing: .25em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+    .cover-meta {
+      color: var(--sg-ink-faint);
+      font-size: .85rem;
+      letter-spacing: .1em;
+    }
+
+    /* Navigation bar */
+    .nav-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--sg-bg);
+      border-bottom: 1px solid var(--sg-border);
+      padding: .55rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      backdrop-filter: blur(8px);
+    }
+    .nav-bar .page-indicator {
+      font-family: 'ZCOOL XiaoWei', serif;
+      font-size: .85rem;
+      color: var(--sg-ink-wash);
+      letter-spacing: .1em;
+      white-space: nowrap;
+    }
+    .nav-bar button {
+      font-family: 'Noto Sans SC', Inter, sans-serif;
+    }
+    .nav-bar .spacer { flex: 1; }
+
+    /* Story page */
+    .story-page {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 6rem;
+      display: none;
+      animation: fadePage 0.55s ease both;
+    }
+    .story-page.active { display: block; }
+
+    @keyframes fadePage {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .page-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.2rem;
+      margin-bottom: 2.5rem;
+    }
+    .page-num {
+      font-family: 'Ma Shan Zheng', serif;
+      font-size: 3.8rem;
+      color: var(--honglou-red);
+      line-height: 1;
+      opacity: .8;
+      flex-shrink: 0;
+      width: 4rem;
+      text-align: center;
+    }
+    .page-titles h2 {
+      font-family: 'ZCOOL XiaoWei', 'Noto Serif SC', serif;
+      font-size: 1.6rem;
+      color: var(--sg-ink);
+      margin: 0;
+      margin-bottom: .25rem;
+    }
+    .page-titles .zh-title {
+      font-family: 'Ma Shan Zheng', serif;
+      font-size: 1.4rem;
+      color: var(--honglou-red);
+      opacity: .85;
+    }
+    .page-titles .en-subtitle {
+      font-size: .82rem;
+      color: var(--sg-ink-faint);
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+
+    /* Illustration */
+    .page-illu-wrap {
+      margin-bottom: 2.2rem;
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: var(--sg-shadow-card);
+      border: 1px solid var(--sg-border);
+    }
+    .page-illu-wrap img {
+      width: 100%;
+      display: block;
+      max-height: 52vh;
+      object-fit: cover;
+      background: var(--sg-surface-alt);
+    }
+    .illu-caption {
+      font-size: .75rem;
+      color: var(--sg-ink-faint);
+      text-align: center;
+      padding: .4rem .8rem;
+      background: var(--sg-surface-alt);
+      letter-spacing: .08em;
+    }
+
+    /* Divider */
+    .brush-divider {
+      border: none;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--honglou-red), transparent);
+      opacity: .3;
+      margin: 2rem 0;
+    }
+
+    /* Narrative text */
+    .narrative-en {
+      font-family: 'Noto Serif SC',Georgia,serif;
+      font-size: 1.05rem;
+      line-height: 1.9;
+      color: var(--sg-ink);
+      margin-bottom: 2rem;
+    }
+    .narrative-zh {
+      font-family: 'Noto Serif SC',serif;
+      font-size: 1.05rem;
+      line-height: 2;
+      color: var(--sg-ink);
+      margin-bottom: 1.5rem;
+    }
+
+    /* Pinyin block — separate block below Chinese, as requested */
+    .pinyin-block {
+      font-family: 'Noto Sans SC',Inter,sans-serif;
+      font-size: .78rem;
+      line-height: 1.9;
+      color: var(--sg-ink-faint);
+      letter-spacing: .06em;
+      padding: .8rem 1.1rem;
+      background: var(--sg-surface-alt);
+      border-left: 2px solid var(--honglou-red);
+      border-radius: 0 4px 4px 0;
+      margin-bottom: 2rem;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+
+    /* Audio player */
+    .audio-rail {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: var(--sg-surface);
+      border-top: 1px solid var(--sg-border);
+      padding: .5rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: .8rem;
+      box-shadow: 0 -4px 20px rgba(0,0,0,.06);
+      backdrop-filter: blur(8px);
+    }
+    .audio-rail button {
+      font-size: 1.1rem;
+      min-width: 2.4rem;
+    }
+    .audio-rail .progress-wrap {
+      flex: 1;
+      height: 4px;
+      background: var(--sg-track-bg);
+      border-radius: 2px;
+      cursor: pointer;
+      position: relative;
+    }
+    .audio-rail .progress-fill {
+      height: 100%;
+      background: var(--honglou-red);
+      border-radius: 2px;
+      width: 0%;
+      transition: width .3s linear;
+    }
+    .audio-rail .time-label {
+      font-size: .75rem;
+      color: var(--sg-ink-faint);
+      white-space: nowrap;
+      min-width: 3.2rem;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+    .audio-rail .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--honglou-red); flex-shrink: 0; opacity: 0; transition: opacity .3s; }
+    .audio-rail.playing .dot { opacity: 1; animation: pulse 1.4s ease-in-out infinite; }
+    @keyframes pulse { 0%,100%{transform:scale(1);opacity:.6} 50%{transform:scale(2.2);opacity:1} }
+
+    /* Next hint toast */
+    .next-toast {
+      position: fixed;
+      bottom: 5rem;
+      right: 1.5rem;
+      z-index: 90;
+      background: var(--honglou-red);
+      color: #fff;
+      padding: .55rem 1.1rem;
+      border-radius: 4px;
+      font-size: .82rem;
+      letter-spacing: .08em;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity .3s, transform .3s;
+      pointer-events: none;
+    }
+    .next-toast.show { opacity: 1; transform: translateY(0); }
+
+    /* Credits */
+    .credits-page {
+      max-width: 580px;
+      margin: 0 auto;
+      padding: 5rem 1.5rem 8rem;
+      text-align: center;
+    }
+    .credits-page h2 {
+      font-family: 'Ma Shan Zheng', serif;
+      font-size: 2.2rem;
+      color: var(--honglou-red);
+    }
+
+    /* Utility helpers */
+    .text-center { text-align: center; }
+    .hidden { display: none !important; }
+
+    /* Responsive */
+    @media (max-width: 560px) {
+      .page-num { font-size: 2.4rem; width: 3rem; }
+      .page-titles h2 { font-size: 1.25rem; }
+      .narrative-en, .narrative-zh { font-size: .95rem; }
+    }
+  </style>
+</head>
+<body class="sg-body">
+
+<!-- ─── COVER ─────────────────────────────────────────────────────────── -->
+<div id="cover" class="cover-wrap">
+  <img class="cover-img" src="assets/images/cover.png" alt="Dream of the Red Chamber — gongbi illustration" onerror="this.style.display='none'">
+  <div class="cover-seal">四 大 名 著</div>
+  <h1 class="cover-title-zh">紅樓夢</h1>
+  <p class="cover-title-en">Dream of the Red Chamber</p>
+  <p class="cover-meta">曹雪芹 &nbsp;·&nbsp; Cao Xueqin &nbsp;·&nbsp; Qing Dynasty, c. 1750</p>
+  <button class="sg-btn sg-btn--solid sg-btn--tianqing" style="margin-top:2.5rem;" onclick="begin()">
+    Begin Reading &nbsp;→
+  </button>
+</div>
+
+<!-- ─── STORY ─────────────────────────────────────────────────────────── -->
+<div id="story" class="hidden">
+
+  <nav class="nav-bar">
+    <button class="sg-btn sg-btn--sm sg-btn--dai" onclick="prevPage()" title="Previous">←</button>
+    <span class="page-indicator" id="pageIndicator">I / XII</span>
+    <button class="sg-btn sg-btn--sm sg-btn--dai" onclick="nextPage()" title="Next">→</button>
+    <span class="spacer"></span>
+
+    <button class="sg-btn sg-btn--sm" id="langBtn" onclick="toggleLang()" title="Toggle language">
+      中 / EN
+    </button>
+    <button class="sg-btn sg-btn--icon sg-btn--sm" id="autoplayBtn" onclick="toggleAutoplay()" title="Autoplay">▶</button>
+    <button class="sg-btn sg-btn--icon sg-btn--sm sg-btn--tianqing" onclick="sgToggleTheme()" title="Toggle theme" style="font-size:.85rem;">◐</button>
+  </nav>
+
+  <!-- Pages rendered by JS -->
+  <main id="pagesContainer"></main>
+</div>
+
+<!-- ─── AUDIO RAIL ────────────────────────────────────────────────────── -->
+<div class="audio-rail" id="audioRail">
+  <button class="sg-btn sg-btn--icon" onclick="togglePlay()" id="playBtn" title="Play / Pause">▶</button>
+  <div class="dot"></div>
+  <span class="time-label" id="timeCurrent">0:00</span>
+  <div class="progress-wrap" onclick="seek(event)">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+  <span class="time-label" id="timeDuration">0:00</span>
+</div>
+
+<div class="next-toast" id="nextToast">Next →</div>
+
+<!-- ─── CREDITS ────────────────────────────────────────────────────────── -->
+<div id="credits" class="credits-page hidden">
+  <h2>文終</h2>
+  <p style="margin-top:1rem;color:var(--sg-ink-wash);font-size:.9rem;">
+    Dream of the Red Chamber · 紅樓夢<br>
+    Cao Xueqin, Qing Dynasty c. 1750
+  </p>
+  <p style="margin-top:2rem;font-size:.8rem;color:var(--sg-ink-faint);">
+    This is a modern bilingual retelling for educational purposes.<br>
+    Cover illustration &amp; chapter art generated with Cloudflare FLUX<br>
+    in the style of gongbi 工筆 silk painting.<br>
+    Narration by Microsoft Edge TTS.
+  </p>
+  <button class="sg-btn sg-btn--solid sg-btn--tianqing" style="margin-top:2.5rem;" onclick="goCover()">
+    ←&ensp;Return to Cover
+  </button>
+</div>
+
+<!-- Audio elements -->
+<audio id="audioEl" preload="metadata"></audio>
+
+<script src="song/song.js" defer></script>
+<script>
+/* ═══════════════════════════════════════════════════════════════════════
+   Dream of the Red Chamber · 紅樓夢
+   App logic — no dependencies beyond Song Design System
+═══════════════════════════════════════════════════════════════════════ */
+
+const TOTAL = 12;
+const pages = [
+
+    {
+      id: 1,
+      titleEn: "The Stone's Wish",
+      titleZh: "\u77f3\u982d\u7684\u9858\u671b",
+      en: "Before the story of men begins, there is the story of a stone. Ages before the Qing dynasty, when the goddess N\u00fcwa mended the sky with molten rock, she left one great boulder unused \u2014 a stone possessed of consciousness and longing. One day a Buddhist monk and a Taoist priest pass by, and the Stone begs them to carry it into the world of red dust, the realm of human joy and sorrow. They agree, and the Stone is reborn as a child \u2014 Jia Baoyu, heir to one of the wealthiest families in the capital. Born with a luminous jade in his mouth, Baoyu is fated to live a life of extraordinary privilege and extraordinary pain. The novel opens not in the mortal world, however, but in the Land of Illusion \u2014 a dream-vision that will recur throughout, in which the Stone glimpses the destinies of dozens of women whose lives are bound to his.",
+      zh: "\u5728\u4eba\u9593\u7684\u6545\u4e8b\u958b\u59cb\u4e4b\u524d\uff0c\u5148\u6709\u4e00\u584a\u77f3\u982d\u7684\u6545\u4e8b\u3002\u9060\u5728\u6e05\u4ee3\u4e4b\u524d\uff0c\u7576\u5973\u5aa7\u4ee5\u7194\u5ca9\u88dc\u5929\u4e4b\u6642\uff0c\u907a\u4e0b\u4e00\u584a\u5de8\u77f3\u2014\u2014\u89ba\u609f\u9748\u901a\u3001\u61f7\u62b1\u5927\u9858\u3002\u4e00\u65e5\uff0c\u4e00\u4f4d\u50e7\u4eba\u8207\u4e00\u9053\u58eb\u8def\u8fc7\uff0c\u77f3\u982d\u4fbf\u61c7\u6c42\u4ed6\u5011\u5e36\u81ea\u5df1\u8fdb\u5165\u7d05\u5875\uff0c\u53bb\u9818\u7565\u4eba\u9593\u7684\u6b61\u559c\u8207\u60b2\u54c0\u3002\u4e8c\u4eba\u61c9\u5141\uff0c\u77f3\u982d\u9042\u6295\u80ce\u70ba\u8cc8\u5bf6\u7389\u2014\u2014\u90fd\u57ce\u4e2d\u6700\u986f\u8d6b\u5bb6\u65cf\u7684\u7ee7\u627f\u4eba\u3002\u5bf6\u7389\u542b\u7389\u800c\u751f\uff0c\u547d\u5b9a\u4eab\u6709\u7121\u4e0a\u5c0a\u69ae\uff0c\u4ea6\u5c07\u627f\u53d7\u7121\u6bd4\u82e6\u75db\u3002\u7136\u800c\u5c0f\u8aaa\u4e26\u975e\u5f9e\u5875\u4e16\u958b\u7bc7\uff0c\u800c\u662f\u59cb\u65bc\u300c\u592a\u865b\u5e7b\u5883\u300d\u2014\u2014\u4e00\u5ea7\u5922\u4e2d\u4e4b\u5883\uff0c\u65e5\u5f8c\u5c07\u53cd\u8986\u986f\u73fe\uff0c\u9810\u793a\u7121\u6578\u8207\u5bf6\u7389\u547d\u904b\u76f8\u7e6b\u7684\u5973\u5b50\u7684\u6b78\u5bbf\u3002",
+      pinyin: "z\u00e0i r\u00e9n ji\u0101n de g\u00f9 sh\u00ec k\u0101i sh\u01d0 zh\u012b qi\u00e1n \uff0c xi\u0101n y\u01d2u y\u012b ku\u00e0i sh\u00ed t\u00f3u de g\u00f9 sh\u00ec \u3002 yu\u01cen z\u00e0i q\u012bng d\u00e0i zh\u012b qi\u00e1n \uff0c d\u0101ng n\u01da w\u0101 y\u01d0 r\u00f3ng y\u00e1n b\u01d4 ti\u0101n zh\u012b sh\u00ed \uff0c y\u00ed xi\u00e0 y\u012b ku\u00e0i j\u00f9 sh\u00ed \u2014 \u2014 ju\u00e9 w\u00f9 l\u00edng t\u014dng \u3001 hu\u00e1i b\u00e0o d\u00e0 yu\u00e0n \u3002 y\u012b r\u00ec \uff0c y\u012b w\u00e8i s\u0113ng r\u00e9n y\u01d4 y\u012b d\u00e0o sh\u00ec l\u00f9 gu\u00f2 \uff0c sh\u00ed t\u00f3u bi\u00e0n k\u011bn qi\u00fa t\u0101 men d\u00e0i z\u00ec j\u01d0 j\u00ecn r\u00f9 h\u00f3ng ch\u00e9n \uff0c q\u00f9 l\u01d0ng l\u00fc\u00e8 r\u00e9n ji\u0101n de hu\u0101n x\u01d0 y\u01d4 b\u0113i \u0101i \u3002 \u00e8r r\u00e9n y\u012bng y\u01d4n \uff0c sh\u00ed t\u00f3u su\u00ec t\u00f3u t\u0101i w\u00e8i ji\u01ce b\u01ceo y\u00f9 \u2014 \u2014 d\u014du ch\u00e9ng zh\u014dng zu\u00ec xi\u01cen h\u00e8 ji\u0101 z\u00fa de j\u00ec ch\u00e9ng r\u00e9n \u3002 b\u01ceo y\u00f9 h\u00e1n y\u00f9 \u00e9r sh\u0113ng \uff0c m\u00ecng d\u00ecng xi\u01ceng y\u01d2u w\u00fa sh\u00e0ng z\u016bn r\u00f3ng \uff0c y\u00ec ji\u0101ng ch\u00e9ng sh\u00f2u w\u00fa b\u01d0 k\u01d4 t\u00f2ng \u3002 r\u00e1n \u00e9r xi\u01ceo shu\u014d b\u00ecng f\u0113i c\u00f3ng ch\u00e9n sh\u00ec k\u0101i pi\u0101n \uff0c \u00e9r sh\u00ec sh\u01d0 y\u00fa \u300c t\u00e0i x\u016b hu\u00e0n j\u00ecng \u300d \u2014 \u2014 y\u012b zu\u00f2 m\u00e8ng zh\u014dng zh\u012b j\u00ecng \uff0c r\u00ec h\u00f2u ji\u0101ng f\u01cen f\u00f9 xi\u01cen xi\u00e0n \uff0c y\u00f9 sh\u00ec w\u00fa sh\u00f9 y\u01d4 b\u01ceo y\u00f9 m\u00ecng y\u00f9n xi\u0101ng x\u00ec de n\u01da zi de gu\u012b s\u00f9 \u3002",
+      img: 'assets/images/page_01.png',
+      audioEn: 'assets/audio/en/page_01.mp3',
+      audioZh: 'assets/audio/zh/page_01.mp3',
+    },
+
+    {
+      id: 2,
+      titleEn: "Truth and Illusion",
+      titleZh: "\u771f\u5047\u4e4b\u9593",
+      en: "In a village south of the capital lives Zhen Shiyin, a cultured gentleman who has fallen on hard times. One afternoon, walking home through autumn mist, he hears anguished weeping from a ruined shrine. A woman appears \u2014 ghostly, beautiful, in mourning dress \u2014 and tells him her sufferings before vanishing. Dazed, Zhen returns home to find that his own young daughter has wandered off and cannot be found. Heartbroken, he sells his house and leaves the district, knowing nothing of what will become of her. The novel's prologue reveals the key: Zhen (\u7504) sounds like the word for 'real,' and Jia (\u8cc8) sounds like 'false.' The Zhen family is the real-world mirror of the Jia family. The Stone has entered the world as a fiction of itself. From this opening the novel insists on a single, haunting question that will shadow every chapter: if all we touch turns to dream, what is real?",
+      zh: "\u90fd\u57ce\u90ca\u5916\uff0c\u6709\u4e2a\u843d\u96e3\u7684\u8bfb\u4e66\u4eba\u7504\u58eb\u96b1\u3002\u4e00\u65e5\u79cb\u9727\u4e2d\uff0c\u4ed6\u807d\u898b\u7834\u5edf\u50b3\u4f86\u6dd2\u53b2\u75db\u54ed\u2014\u2014\u4e00\u4f4d\u8eab\u62ab\u767d\u8863\u7684\u5973\u5b50\u73fe\u8eab\uff0c\u8a34\u76e1\u60b2\u82e6\u5f8c\u6d88\u6563\u3002\u7504\u58eb\u96b1\u56de\u5230\u5bb6\uff0c\u537b\u53d1\u73b0\u5e7c\u5973\u5df2\u5931\u8e64\u3002\u4ed6\u842c\u5ff5\u4ff1\u7070\uff0c\u8b8a\u5356\u5bb6\u7522\uff0c\u5f9e\u6b64\u96e2\u53bb\u3002\u5c0f\u8aaa\u6954\u5b50\u63ed\u958b\u8b0e\u5e95\uff1a\u7504\u540c\u300c\u771f\u300d\uff0c\u8cc8\u540c\u300c\u5047\u300d\u3002\u7504\u5bb6\u662f\u8cc8\u5bb6\u5728\u5875\u4e16\u7684\u93e1\u50cf\u3002\u77f3\u982d\u4ee5\u81ea\u8eab\u7684\u865b\u69cb\u8d70\u5165\u4eba\u9593\u3002\u5f9e\u6b64\u523b\u8d77\uff0c\u5c0f\u8aaa\u53cd\u8986\u8ffd\u554f\uff1a\u82e5\u842c\u8c61\u7686\u70ba\u5922\uff0c\u4f55\u8005\u70ba\u771f\uff1f",
+      pinyin: "d\u014du ch\u00e9ng ji\u0101o w\u00e0i \uff0c y\u01d2u g\u00e8 lu\u00f2 n\u00e1n de d\u00fa sh\u016b r\u00e9n zh\u0113n sh\u00ec y\u01d0n \u3002 y\u012b r\u00ec qi\u016b w\u00f9 zh\u014dng \uff0c t\u0101 t\u012bng ji\u00e0n p\u00f2 mi\u00e0o chu\u00e1n l\u00e1i q\u012b l\u00ec t\u00f2ng k\u016b \u2014 \u2014 y\u012b w\u00e8i sh\u0113n p\u012b b\u00e1i y\u012b de n\u01da zi xi\u00e0n sh\u0113n \uff0c s\u00f9 j\u01d0n b\u0113i k\u01d4 h\u00f2u xi\u0101o s\u00e0n \u3002 zh\u0113n sh\u00ec y\u01d0n hu\u00ed d\u00e0o ji\u0101 \uff0c qu\u00e8 f\u0101 xi\u00e0n y\u00f2u n\u01da y\u01d0 sh\u012b z\u014dng \u3002 t\u0101 w\u00e0n ni\u00e0n j\u00f9 hu\u012b \uff0c bi\u00e0n m\u00e0i ji\u0101 ch\u01cen \uff0c c\u00f3ng c\u01d0 l\u00ed q\u00f9 \u3002 xi\u01ceo shu\u014d xi\u0113 zi ji\u0113 k\u0101i m\u00ed d\u01d0 \uff1a zh\u0113n t\u00f3ng \u300c zh\u0113n \u300d \uff0c ji\u01ce t\u00f3ng \u300c ji\u01ce \u300d \u3002 zh\u0113n ji\u0101 sh\u00ec ji\u01ce ji\u0101 z\u00e0i ch\u00e9n sh\u00ec de j\u00ecng xi\u00e0ng \u3002 sh\u00ed t\u00f3u y\u01d0 z\u00ec sh\u0113n de x\u016b g\u00f2u z\u01d2u r\u00f9 r\u00e9n ji\u0101n \u3002 c\u00f3ng c\u01d0 k\u00e8 q\u01d0 \uff0c xi\u01ceo shu\u014d f\u01cen f\u00f9 zhu\u012b w\u00e8n \uff1a ru\u00f2 w\u00e0n xi\u00e0ng ji\u0113 w\u00e8i m\u00e8ng \uff0c h\u00e9 zh\u011b w\u00e8i zh\u0113n \uff1f",
+      img: 'assets/images/page_02.png',
+      audioEn: 'assets/audio/en/page_02.mp3',
+      audioZh: 'assets/audio/zh/page_02.mp3',
+    },
+
+    {
+      id: 3,
+      titleEn: "A Cousin Comes to Stay",
+      titleZh: "\u9edb\u7389\u9032\u8cc8\u5e9c",
+      en: "Lin Daiyu is twelve years old when her mother dies. Her father, an official in distant Yangzhou, has no choice but to send her to live with her mother's family \u2014 the great Jia household in the capital. Daiyu has no father, no brothers; what remains of her health is fragile. She steps through the gates of the Rongguo House into a world she does not know, watched over by her grandmother, the Matriarch, who has waited years for this visit. Daiyu is beautiful, sharp-tongued, argumentative \u2014 and the moment she meets her cousin Jia Baoyu, something stirs between them that neither is old enough to name. Baoyu sees at once that she is not like the polished, correct young kinswomen he is accustomed to. She is real \u2014 in a world of ceremony, she is the only person in his life who speaks honestly. They become playmates, then confidantes, then the closest of companions.",
+      zh: "\u6797\u9edb\u7389\u5341\u4e8c\u6b72\u6642\uff0c\u6bcd\u89aa\u75c5\u901d\u3002\u7236\u89aa\u6797\u5982\u6d77\u9060\u5728\u63da\u5dde\u70ba\u5b98\uff0c\u53ea\u5f97\u5c07\u5973\u5152\u9001\u5f80\u5916\u7956\u6bcd\u5bb6\u2014\u2014\u90fd\u57ce\u4e2d\u7684\u8cc8\u5e9c\u3002\u9edb\u7389\u7121\u59ca\u59b9\u5144\u5f1f\uff0c\u9ad4\u5f31\u591a\u75c5\uff0c\u7a7f\u904e\u69ae\u570b\u5e9c\u7684\u5927\u9580\uff0c\u9032\u5165\u4e00\u500b\u964c\u751f\u7684\u4e16\u754c\u3002\u8cc8\u6bcd\u76fc\u4e86\u591a\u5e74\uff0c\u7d42\u65bc\u63a5\u56de\u5916\u5b6b\u5973\u3002\u9edb\u7389\u624d\u8c8c\u51fa\u773e\uff0c\u8a00\u8a9e\u92d2\u5229\u3001\u4e0d\u80af\u5c48\u5c31\u3002\u521d\u898b\u8868\u54e5\u8cc8\u5bf6\u7389\uff0c\u5169\u4eba\u5fc3\u4e2d\u7686\u6709\u6240\u52d5\uff0c\u96bb\u662f\u5e74\u9f61\u5c1a\u5c0f\uff0c\u96e3\u4ee5\u540d\u72c0\u3002\u5bf6\u7389\u898b\u5979\u8207\u773e\u4e0d\u540c\u2014\u2014\u5728\u6eff\u662f\u79ae\u7bc0\u7684\u4e16\u754c\u88e1\uff0c\u9edb\u7389\u662f\u4ed6\u552f\u4e00\u6562\u8aaa\u771f\u8a71\u7684\u4eba\u3002\u4e8c\u4eba\u7d42\u6210\u77e5\u5df1\u3001\u81f3\u4ea4\u3002",
+      pinyin: "l\u00edn d\u00e0i y\u00f9 sh\u00ed \u00e8r su\u00ec sh\u00ed \uff0c m\u01d4 q\u012bn b\u00ecng sh\u00ec \u3002 f\u00f9 q\u012bn l\u00edn r\u00fa h\u01cei yu\u01cen z\u00e0i y\u00e1ng zh\u014du w\u00e8i gu\u0101n \uff0c zh\u01d0 d\u00e9 ji\u0101ng n\u01da \u00e9r s\u00f2ng w\u01ceng w\u00e0i z\u01d4 m\u01d4 ji\u0101 \u2014 \u2014 d\u014du ch\u00e9ng zh\u014dng de ji\u01ce f\u01d4 \u3002 d\u00e0i y\u00f9 w\u00fa z\u01d0 m\u00e8i xi\u014dng d\u00ec \uff0c t\u01d0 ru\u00f2 du\u014d b\u00ecng \uff0c chu\u0101n gu\u00f2 r\u00f3ng gu\u00f3 f\u01d4 de d\u00e0 m\u00e9n \uff0c j\u00ecn r\u00f9 y\u012b g\u00e8 m\u00f2 sh\u0113ng de sh\u00ec ji\u00e8 \u3002 ji\u01ce m\u01d4 p\u00e0n le du\u014d ni\u00e1n \uff0c zh\u014dng y\u00fa ji\u0113 hu\u00ed w\u00e0i s\u016bn n\u01da \u3002 d\u00e0i y\u00f9 c\u00e1i m\u00e0o ch\u016b zh\u00f2ng \uff0c y\u00e1n y\u01d4 f\u0113ng l\u00ec \u3001 b\u00f9 k\u011bn q\u016b ji\u00f9 \u3002 ch\u016b ji\u00e0n bi\u01ceo g\u0113 ji\u01ce b\u01ceo y\u00f9 \uff0c li\u01ceng r\u00e9n x\u012bn zh\u014dng ji\u0113 y\u01d2u su\u01d2 d\u00f2ng \uff0c zh\u012b sh\u00ec ni\u00e1n l\u00edng sh\u00e0ng xi\u01ceo \uff0c n\u00e1n y\u01d0 m\u00edng zhu\u00e0ng \u3002 b\u01ceo y\u00f9 ji\u00e0n t\u0101 y\u01d4 zh\u00f2ng b\u00f9 t\u00f3ng \u2014 \u2014 z\u00e0i m\u01cen sh\u00ec l\u01d0 ji\u00e9 de sh\u00ec ji\u00e8 l\u01d0 \uff0c d\u00e0i y\u00f9 sh\u00ec t\u0101 w\u00e9i y\u012b g\u01cen shu\u014d zh\u0113n hu\u00e0 de r\u00e9n \u3002 \u00e8r r\u00e9n zh\u014dng ch\u00e9ng zh\u012b j\u01d0 \u3001 zh\u00ec ji\u0101o \u3002",
+      img: 'assets/images/page_03.png',
+      audioEn: 'assets/audio/en/page_03.mp3',
+      audioZh: 'assets/audio/zh/page_03.mp3',
+    },
+
+    {
+      id: 4,
+      titleEn: "Baoyu's Dream",
+      titleZh: "\u5bf6\u7389\u5165\u5922",
+      en: "In his fifteenth year, Baoyu visits his cousin Qin Keqing and falls asleep in her chamber \u2014 a room fragrant and opulent, hung with scrolls of lovers and painted with scenes from mythology. In his dream he is led into the Land of Illusion, where a fairy called the Crimson Pearl shows him a register of the Twelve Beauties of Jinling, each with her fate already inscribed. He sees their greatness and their ruin written down in advance. One woman sings him a song whose burden is the transience of beauty and the meaninglessness of worldly ambition. He wakes confused and weeping. The dream changes nothing that day, but everything afterward acquires the quality of a vision half-remembered: every laugh will afterward feel sad, every gathering colored by the knowledge that it cannot last. The novel has told you, in its very first pages, that all of this is already over.",
+      zh: "\u5bf6\u7389\u5341\u4e94\u6b72\u6642\uff0c\u5230\u8868\u59ca\u79e6\u53ef\u537f\u623f\u4e2d\u6b47\u606f\uff0c\u5728\u96d5\u82b1\u7389\u69bb\u4e0a\u6c89\u6c89\u7761\u53bb\u3002\u5922\u4e2d\u4e00\u4f4d\u4ed9\u5973\u2014\u2014\u8b66\u5e7b\u4ed9\u59d1\u2014\u2014\u9818\u4ed6\u9032\u5165\u4e86\u592a\u865b\u5e7b\u5883\u3002\u9019\u88e1\u5217\u8457\u91d1\u9675\u5341\u4e8c\u91f5\u7684\u518a\u5b50\uff0c\u6bcf\u4eba\u7684\u547d\u904b\u65e9\u5df2\u66f8\u5beb\u6210\u6587\u3002\u4e00\u4f4d\u5973\u5b50\u70ba\u4ed6\u6b4c\u5531\uff0c\u6b4c\u8a5e\u8aaa\uff1a\u7e41\u83ef\u6613\u6563\uff0c\u540d\u5229\u7686\u7a7a\u3002\u9192\u4f86\u6642\u4ed6\u6dda\u6d41\u6eff\u9762\u3002\u6b64\u5f8c\uff0c\u6bcf\u4e00\u6b21\u6b61\u805a\u90fd\u7c60\u7f69\u8457\u96e2\u6563\u7684\u9810\u611f\u3002\u5c0f\u8aaa\u5728\u7b2c\u4e00\u56de\u5c31\u544a\u8a34\u6211\u5011\uff1a\u9019\u4e00\u5207\u65e9\u5df2\u7d50\u675f\u3002",
+      pinyin: "b\u01ceo y\u00f9 sh\u00ed w\u01d4 su\u00ec sh\u00ed \uff0c d\u00e0o bi\u01ceo z\u01d0 q\u00edn k\u011b q\u012bng f\u00e1ng zh\u014dng xi\u0113 x\u012b \uff0c z\u00e0i di\u0101o hu\u0101 y\u00f9 t\u00e0 sh\u00e0ng ch\u00e9n ch\u00e9n shu\u00ec q\u00f9 \u3002 m\u00e8ng zh\u014dng y\u012b w\u00e8i xi\u0101n n\u01da \u2014 \u2014 j\u01d0ng hu\u00e0n xi\u0101n g\u016b \u2014 \u2014 l\u01d0ng t\u0101 j\u00ecn r\u00f9 le t\u00e0i x\u016b hu\u00e0n j\u00ecng \u3002 zh\u00e8 l\u01d0 li\u00e8 zh\u00f9 j\u012bn l\u00edng sh\u00ed \u00e8r ch\u0101i de c\u00e8 zi \uff0c m\u011bi r\u00e9n de m\u00ecng y\u00f9n z\u01ceo y\u01d0 sh\u016b xi\u011b ch\u00e9ng w\u00e9n \u3002 y\u012b w\u00e8i n\u01da zi w\u00e8i t\u0101 g\u0113 ch\u00e0ng \uff0c g\u0113 c\u00ed shu\u014d \uff1a f\u00e1n hu\u00e1 y\u00ec s\u00e0n \uff0c m\u00edng l\u00ec ji\u0113 k\u014dng \u3002 x\u01d0ng l\u00e1i sh\u00ed t\u0101 l\u00e8i li\u00fa m\u01cen mi\u00e0n \u3002 c\u01d0 h\u00f2u \uff0c m\u011bi y\u012b c\u00ec hu\u0101n j\u00f9 d\u014du l\u00f3ng zh\u00e0o zh\u00f9 l\u00ed s\u00e0n de y\u00f9 g\u01cen \u3002 xi\u01ceo shu\u014d z\u00e0i d\u00ec y\u012b hu\u00ed ji\u00f9 g\u00e0o s\u00f9 w\u01d2 men \uff1a zh\u00e8 y\u012b qi\u00e8 z\u01ceo y\u01d0 ji\u00e9 sh\u00f9 \u3002",
+      img: 'assets/images/page_04.png',
+      audioEn: 'assets/audio/en/page_04.mp3',
+      audioZh: 'assets/audio/zh/page_04.mp3',
+    },
+
+    {
+      id: 5,
+      titleEn: "The Grand View Garden",
+      titleZh: "\u5927\u89c0\u5712",
+      en: "The Jia family reaches the height of its glory when one of its daughters is raised to Imperial Consort. To receive her on a royal visit, the family builds an extraordinary garden \u2014 the Daguanyuan, or Grand View Garden \u2014 miles of landscaped grounds with waterside pavilions, bamboo groves, rockeries, and halls named after poetic verse. When the garden is complete, the Emperor's sister tours it, three thousand servants line the paths, and for one golden day the Jia family seems to hold the world in its hands. For Baoyu and his cousins, the Grand View Garden becomes a world apart \u2014 a republic of young women who write poetry together, quarrel over verses, and make plans that have no reckoning with the world beyond the walls. Daiyu and Baochai, along with ten other young women of the household, are established as the Twelve Beauties of Jinling. The garden is at once their paradise and their prison.",
+      zh: "\u8cc8\u5bb6\u5973\u5152\u8cc8\u5143\u6625\u6649\u965e\u70ba\u7687\u5983\uff0c\u8072\u671b\u767b\u9802\u3002\u70ba\u8fce\u63a5\u8cb4\u5983\u7701\u89aa\uff0c\u5bb6\u65cf\u4fee\u5efa\u4e86\u5b8f\u5049\u7684\u5927\u89c0\u5712\u2014\u2014\u66f2\u6c34\u74b0\u7e5e\uff0c\u7af9\u6797\u63a9\u6620\uff0c\u4ead\u53f0\u6a13\u95a3\u96a8\u8655\u662f\u8a69\u610f\u3002\u5143\u6625\u904a\u5712\u7576\u65e5\uff0c\u4e09\u5343\u50d5\u4eba\u5217\u9053\uff0c\u8cc8\u5bb6\u8072\u52e2\u4e00\u6642\u7121\u5169\u3002\u5bf6\u7389\u8207\u773e\u59d0\u59b9\u5728\u5927\u89c0\u5712\u4e2d\u7d50\u6210\u4e00\u500b\u8a69\u610f\u7684\u5171\u548c\u570b\u2014\u2014\u2014\u541f\u8a69\u3001\u7af6\u53e5\u3001\u7c4c\u5283\u672a\u4f86\uff0c\u4e0d\u70ba\u7246\u5916\u7684\u98a8\u96e8\u6240\u52d5\u3002\u9edb\u7389\u3001\u5bf6\u91f5\u7b49\u5341\u4e8c\u4f4d\u5973\u5b50\u4e26\u7a31\u300c\u91d1\u9675\u5341\u4e8c\u91f5\u300d\u3002\u5927\u89c0\u5712\u662f\u5979\u5011\u7684\u6a02\u5712\uff0c\u4ea6\u662f\u5979\u4eec\u7684\u7262\u7c60\u3002",
+      pinyin: "ji\u01ce ji\u0101 n\u01da \u00e9r ji\u01ce yu\u00e1n ch\u016bn j\u00ecn sh\u0113ng w\u00e8i hu\u00e1ng f\u0113i \uff0c sh\u0113ng w\u00e0ng d\u0113ng d\u01d0ng \u3002 w\u00e8i y\u00edng ji\u0113 gu\u00ec f\u0113i sh\u011bng q\u012bn \uff0c ji\u0101 z\u00fa xi\u016b ji\u00e0n le h\u00f3ng w\u011bi de d\u00e0 gu\u0101n yu\u00e1n \u2014 \u2014 q\u016b shu\u01d0 hu\u00e1n r\u00e0o \uff0c zh\u00fa l\u00edn y\u01cen y\u00ecng \uff0c t\u00edng t\u00e1i l\u00f3u g\u00e9 su\u00ed ch\u00f9 sh\u00ec sh\u012b y\u00ec \u3002 yu\u00e1n ch\u016bn y\u00f3u yu\u00e1n d\u0101ng r\u00ec \uff0c s\u0101n qi\u0101n p\u00fa r\u00e9n li\u00e8 d\u00e0o \uff0c ji\u01ce ji\u0101 sh\u0113ng sh\u00ec y\u012b sh\u00ed w\u00fa li\u01ceng \u3002 b\u01ceo y\u00f9 y\u01d4 zh\u00f2ng ji\u011b m\u00e8i z\u00e0i d\u00e0 gu\u0101n yu\u00e1n zh\u014dng ji\u00e9 ch\u00e9ng y\u012b g\u00e8 sh\u012b y\u00ec de g\u00f2ng h\u00e9 gu\u00f3 \u2014 \u2014 \u2014 y\u00edn sh\u012b \u3001 j\u00ecng j\u00f9 \u3001 ch\u00f3u hu\u00e0 w\u00e8i l\u00e1i \uff0c b\u00f9 w\u00e8i qi\u00e1ng w\u00e0i de f\u0113ng y\u01d4 su\u01d2 d\u00f2ng \u3002 d\u00e0i y\u00f9 \u3001 b\u01ceo ch\u0101i d\u011bng sh\u00ed \u00e8r w\u00e8i n\u01da zi b\u00ecng ch\u0113ng \u300c j\u012bn l\u00edng sh\u00ed \u00e8r ch\u0101i \u300d \u3002 d\u00e0 gu\u0101n yu\u00e1n sh\u00ec t\u0101 men de l\u00e8 yu\u00e1n \uff0c y\u00ec sh\u00ec t\u0101 men de l\u00e1o l\u00f3ng \u3002",
+      img: 'assets/images/page_05.png',
+      audioEn: 'assets/audio/en/page_05.mp3',
+      audioZh: 'assets/audio/zh/page_05.mp3',
+    },
+
+    {
+      id: 6,
+      titleEn: "The Poetry Club",
+      titleZh: "\u6d77\u68e0\u8a69\u793e",
+      en: "Baoyu's energy and his cousins' intelligence find a channel at last: a poetry society, founded by Grandmother Jia's grandniece Shi Xiangyun, and named after its first gathering beneath the crabapple trees. Each meeting has a theme. Each young woman composes verses that astonish the others. Baoyu's male education has been uneven at best, and he knows his verses are unremarkable beside Daiyu's cutting wit or Baochai's elegant discipline. What he does bring is an ear for beauty and a loyalty to his friends that his world rarely rewards. The Poetry Club is the most sustainedly happy section of the novel. Laughter echoes through the pavilions. But in every competition, Cao Xueqin drops hints \u2014 a poem here that hints at bereavement, a quotation there borrowed from a funeral ode. Beauty and grief arrive hand in hand in the House of Jia.",
+      zh: "\u5bf6\u7389\u8207\u773e\u59d0\u59b9\u7d42\u65bc\u627e\u5230\u4e86\u51fa\u53e3\u2014\u2014\u6d77\u68e0\u8a69\u793e\u3002\u7531\u53f2\u6e58\u96f2\u9996\u5021\uff0c\u773e\u4eba\u4ee5\u83ca\u82b1\u3001\u8783\u87f9\u3001\u67f3\u7d6e\u70ba\u984c\uff0c\u5404\u986f\u624d\u60c5\u3002\u5bf6\u7389\u7684\u8a69\u624d\u9060\u905c\u9edb\u7389\u4e4b\u9748\u52d5\u3001\u5bf6\u91f5\u4e4b\u7aef\u5e84\uff0c\u4f46\u4ed6\u6709\u4e00\u9846\u8cde\u7f8e\u4e4b\u5fc3\u8207\u4e00\u4efd\u96e3\u5f97\u7684\u771f\u8aa0\u3002\u8a69\u793e\u662f\u5c0f\u8aaa\u4e2d\u6700\u660e\u5a9a\u7684\u7bc7\u7ae0\uff0c\u7b11\u58f0\u8ff4\u76ea\u4ead\u53f0\u4e4b\u9593\u3002\u7136\u800c\u66f9\u96ea\u82b9\u6bcf\u6bcf\u5728\u6b61\u805a\u4e4b\u8655\u57cb\u4e0b\u54c0\u50b7\u4e4b\u7b46\u2014\u2014\u4e00\u9996\u8a69\u6697\u793a\u55aa\u89aa\uff0c\u4e00\u53e5\u8a5e\u501f\u7528\u8f13\u6b4c\u3002\u7f8e\u8207\u60b2\uff0c\u5728\u8cc8\u5e9c\u5f9e\u4f86\u540c\u884c\u3002",
+      pinyin: "b\u01ceo y\u00f9 y\u01d4 zh\u00f2ng ji\u011b m\u00e8i zh\u014dng y\u00fa zh\u01ceo d\u00e0o le ch\u016b k\u01d2u \u2014 \u2014 h\u01cei t\u00e1ng sh\u012b sh\u00e8 \u3002 y\u00f3u sh\u01d0 xi\u0101ng y\u00fan sh\u01d2u ch\u00e0ng \uff0c zh\u00f2ng r\u00e9n y\u01d0 j\u00fa hu\u0101 \u3001 p\u00e1ng xi\u00e8 \u3001 li\u01d4 x\u00f9 w\u00e8i t\u00ed \uff0c g\u00e8 xi\u01cen c\u00e1i q\u00edng \u3002 b\u01ceo y\u00f9 de sh\u012b c\u00e1i yu\u01cen x\u00f9n d\u00e0i y\u00f9 zh\u012b l\u00edng d\u00f2ng \u3001 b\u01ceo ch\u0101i zh\u012b du\u0101n zhu\u0101ng \uff0c d\u00e0n t\u0101 y\u01d2u y\u012b k\u0113 sh\u01ceng m\u011bi zh\u012b x\u012bn y\u01d4 y\u012b f\u00e8n n\u00e1n d\u00e9 de zh\u0113n ch\u00e9ng \u3002 sh\u012b sh\u00e8 sh\u00ec xi\u01ceo shu\u014d zh\u014dng zu\u00ec m\u00edng m\u00e8i de pi\u0101n zh\u0101ng \uff0c xi\u00e0o sh\u0113ng hu\u00ed d\u00e0ng t\u00edng t\u00e1i zh\u012b ji\u0101n \u3002 r\u00e1n \u00e9r c\u00e1o xu\u011b q\u00edn m\u011bi m\u011bi z\u00e0i hu\u0101n j\u00f9 zh\u012b ch\u00f9 m\u00e1i xi\u00e0 \u0101i sh\u0101ng zh\u012b b\u01d0 \u2014 \u2014 y\u012b sh\u01d2u sh\u012b \u00e0n sh\u00ec s\u00e0ng q\u012bn \uff0c y\u012b j\u00f9 c\u00ed ji\u00e8 y\u00f2ng w\u01cen g\u0113 \u3002 m\u011bi y\u01d4 b\u0113i \uff0c z\u00e0i ji\u01ce f\u01d4 c\u00f3ng l\u00e1i t\u00f3ng x\u00edng \u3002",
+      img: 'assets/images/page_06.png',
+      audioEn: 'assets/audio/en/page_06.mp3',
+      audioZh: 'assets/audio/zh/page_06.mp3',
+    },
+
+    {
+      id: 7,
+      titleEn: "Burial of the Blossoms",
+      titleZh: "\u9edb\u7389\u846c\u82b1",
+      en: "Spring is ending. The fallen petals offend Daiyu \u2014 their careless scattering is a cruelty she cannot bear. She steals away to the garden with a flower hoe and a silk bag, gathering the petals one by one, burying them in a fragrant mound. She has come to love the blossoms more than any living person, because the blossoms will not betray her. This scene \u2014 Daiyu zang hua, Burial of the Blossoms \u2014 is the most reproduced and most beloved moment in the book. It is also the moment when Daiyu gives herself a voice for the first time, composing a song to the petals that begins: 'I bury the flowers, and the flowers bury me.' She will die young. The reader knows it. Baoyu knows it, dimly. Only Daiyu seems determined to sing of it.",
+      zh: "\u6625\u5c07\u76e1\uff0c\u843d\u82b1\u6eff\u5730\u3002\u9edb\u7389\u4e0d\u5fcd\u82b1\u74e3\u98c4\u96f6\u88ab\u8e10\u8e0f\uff0c\u5077\u5077\u651c\u82b1\u92e4\u8207\u9326\u56ca\u5165\u5712\uff0c\u4e00\u4e00\u6536\u6bae\u82b1\u74e3\uff0c\u846c\u65bc\u82b1\u585a\u3002\u5979\u611b\u9019\u82b1\u52dd\u65bc\u611b\u4efb\u4f55\u4eba\uff0c\u56e0\u70ba\u82b1\u4e0d\u6703\u8ca0\u5979\u3002\u6b64\u70ba\u300c\u9edb\u7389\u846c\u82b1\u300d\u2014\u2014\u5c0f\u8aaa\u4e2d\u6700\u81be\u7099\u4eba\u53e3\u7684\u5834\u666f\u3002\u5979\u70ba\u82b1\u541f\u5531\uff1a\u300e\u82b1\u8b1d\u82b1\u98db\u82b1\u6eff\u5929\uff0c\u7d05\u6d88\u9999\u65b7\u6709\u8ab0\u6190\uff1f\u300f\u5979\u5c07\u65e9\u901d\u3002\u8b80\u8005\u77e5\u9053\uff0c\u5bf6\u7389\u96b1\u96b1\u77e5\u9053\u3002\u552f\u6709\u9edb\u7389\u6c7a\u610f\u5c07\u4e4b\u5531\u51fa\u3002",
+      pinyin: "ch\u016bn ji\u0101ng j\u01d0n \uff0c lu\u00f2 hu\u0101 m\u01cen d\u00ec \u3002 d\u00e0i y\u00f9 b\u00f9 r\u011bn hu\u0101 b\u00e0n pi\u0101o l\u00edng b\u00e8i ji\u00e0n t\u00e0 \uff0c t\u014du t\u014du xi\u00e9 hu\u0101 ch\u00fa y\u01d4 j\u01d0n n\u00e1ng r\u00f9 yu\u00e1n \uff0c y\u012b y\u012b sh\u014du li\u00e0n hu\u0101 b\u00e0n \uff0c z\u00e0ng y\u00fa hu\u0101 zh\u01d2ng \u3002 t\u0101 \u00e0i zh\u00e8 hu\u0101 sh\u00e8ng y\u00fa \u00e0i r\u00e8n h\u00e9 r\u00e9n \uff0c y\u012bn w\u00e8i hu\u0101 b\u00f9 hu\u00ec f\u00f9 t\u0101 \u3002 c\u01d0 w\u00e8i \u300c d\u00e0i y\u00f9 z\u00e0ng hu\u0101 \u300d \u2014 \u2014 xi\u01ceo shu\u014d zh\u014dng zu\u00ec ku\u00e0i zh\u00ec r\u00e9n k\u01d2u de ch\u01ceng j\u01d0ng \u3002 t\u0101 w\u00e8i hu\u0101 y\u00edn ch\u00e0ng \uff1a \u300e hu\u0101 xi\u00e8 hu\u0101 f\u0113i hu\u0101 m\u01cen ti\u0101n \uff0c h\u00f3ng xi\u0101o xi\u0101ng du\u00e0n y\u01d2u shu\u00ed li\u00e1n \uff1f \u300f t\u0101 ji\u0101ng z\u01ceo sh\u00ec \u3002 d\u00fa zh\u011b zh\u012b d\u00e0o \uff0c b\u01ceo y\u00f9 y\u01d0n y\u01d0n zh\u012b d\u00e0o \u3002 w\u00e9i y\u01d2u d\u00e0i y\u00f9 ju\u00e9 y\u00ec ji\u0101ng zh\u012b ch\u00e0ng ch\u016b \u3002",
+      img: 'assets/images/page_07.png',
+      audioEn: 'assets/audio/en/page_07.mp3',
+      audioZh: 'assets/audio/zh/page_07.mp3',
+    },
+
+    {
+      id: 8,
+      titleEn: "Sister Feng Runs the House",
+      titleZh: "\u7199\u9cf3\u7406\u5bb6",
+      en: "Nobody runs the Rongguo House but Wang Xifeng \u2014 baucaller, poet, account-keeper, judge, and executioner. Xifeng is by turns hilarious and terrifying: she jokes with Grandmother Jia until the room shakes with laughter, then silently arranges for a servant who has displeased her to be beaten beyond endurance. Under her direction the household runs on a system of secret loans at extortionate interest \u2014 money borrowed from the family treasury and lent out for her own profit. Every month the estate grows a little poorer and Xifeng a little richer. She is incapable of imagining that the Jia fortune might end. Readers know it is already ending. Xifeng is therefore the most tragicomic figure in the novel \u2014 powerful and blind, witty and cruel, the manager of a world that is using her as much as she uses it.",
+      zh: "\u69ae\u570b\u5e9c\u7684\u5927\u5c0f\u4e8b\u52d9\uff0c\u5168\u7531\u738b\u7199\u9cf3\u4e00\u4eba\u628a\u6301\u2014\u2014\u7ba1\u5bb6\u3001\u7406\u8ca1\u3001\u65b7\u6848\u3001\u884c\u5211\uff0c\u7121\u6240\u4e0d\u5305\u3002\u5979\u80fd\u8aaa\u6703\u9053\uff0c\u4ee4\u4eba\u656c\u754f\uff0c\u4e5f\u4ee4\u4eba\u767c\u61fc\u3002\u5728\u5979\u7684\u6253\u7406\u4e0b\uff0c\u5bb6\u65cf\u9322\u8ca1\u6f38\u6f38\u8f49\u5165\u79c1\u56ca\uff0c\u6708\u6708\u653e\u5370\u5b50\u9322\uff0c\u5e9c\u4e2d\u6108\u767c\u865b\u7a7a\u3002\u5979\u65e0\u6cd5\u60f3\u8c61\u8cc8\u5bb6\u6703\u6557\u843d\uff0c\u800c\u8b80\u8005\u65e9\u5df2\u770b\u898b\u7d50\u5c40\u3002\u7199\u9cf3\u662f\u5c0f\u8aaa\u4e2d\u6700\u60b2\u5287\u7684\u4eba\u7269\u2014\u2014\u6709\u6743\u800c\u7121\u77e5\uff0c\u8070\u660e\u800c\u6b98\u5fcd\uff0c\u7ba1\u7406\u8457\u4e00\u500b\u6b63\u5728\u8017\u640d\u5979\u7684\u4e16\u754c\u3002",
+      pinyin: "r\u00f3ng gu\u00f3 f\u01d4 de d\u00e0 xi\u01ceo sh\u00ec w\u00f9 \uff0c qu\u00e1n y\u00f3u w\u00e1ng x\u012b f\u00e8ng y\u012b r\u00e9n b\u01ce ch\u00ed \u2014 \u2014 gu\u01cen ji\u0101 \u3001 l\u01d0 c\u00e1i \u3001 du\u00e0n \u00e0n \u3001 x\u00edng x\u00edng \uff0c w\u00fa su\u01d2 b\u00f9 b\u0101o \u3002 t\u0101 n\u00e9ng shu\u014d hu\u00ec d\u00e0o \uff0c l\u00ecng r\u00e9n j\u00ecng w\u00e8i \uff0c y\u011b l\u00ecng r\u00e9n f\u0101 j\u00f9 \u3002 z\u00e0i t\u0101 de d\u01ce l\u01d0 xi\u00e0 \uff0c ji\u0101 z\u00fa qi\u00e1n c\u00e1i ji\u00e0n ji\u00e0n zhu\u01cen r\u00f9 s\u012b n\u00e1ng \uff0c yu\u00e8 yu\u00e8 f\u00e0ng y\u00ecn zi qi\u00e1n \uff0c f\u01d4 zh\u014dng y\u00f9 f\u0101 x\u016b k\u014dng \u3002 t\u0101 w\u00fa f\u01ce xi\u01ceng xi\u00e0ng ji\u01ce ji\u0101 hu\u00ec b\u00e0i lu\u00f2 \uff0c \u00e9r d\u00fa zh\u011b z\u01ceo y\u01d0 k\u00e0n ji\u00e0n ji\u00e9 j\u00fa \u3002 x\u012b f\u00e8ng sh\u00ec xi\u01ceo shu\u014d zh\u014dng zu\u00ec b\u0113i j\u00f9 de r\u00e9n w\u00f9 \u2014 \u2014 y\u01d2u qu\u00e1n \u00e9r w\u00fa zh\u012b \uff0c c\u014dng m\u00edng \u00e9r c\u00e1n r\u011bn \uff0c gu\u01cen l\u01d0 zh\u00f9 y\u012b g\u00e8 zh\u00e8ng z\u00e0i h\u00e0o s\u01d4n t\u0101 de sh\u00ec ji\u00e8 \u3002",
+      img: 'assets/images/page_08.png',
+      audioEn: 'assets/audio/en/page_08.mp3',
+      audioZh: 'assets/audio/zh/page_08.mp3',
+    },
+
+    {
+      id: 9,
+      titleEn: "The Father's Cane",
+      titleZh: "\u5bf6\u7389\u6328\u6253",
+      en: "Jia Baoyu's father Jia Zheng is a stern Confucian scholar who cannot understand his son. Baoyu reads romances and poetry instead of the examination classics; he weeps over fallen petals instead of studying for office; he treats every servant as his equal and every poor stranger as his brother. When gossip reaches the household that Baoyu has been consorting with an actor and consorting with women of low degree \u2014 rumors stoked by a resentful concubine \u2014 Jia Zheng explodes. He beats Baoyu savagely with a bamboo cane until Baoyu's back is a ruin of bleeding stripes. Servants carry him back to his rooms unconscious. For three days he drifts between life and death. The beating is the novel's great rupture. It can never be quite spoken of again. Daiyu arrives to care for him weeping; for a moment before they separate, she holds his eyes with hers \u2014 and lets him see what he means to her.",
+      zh: "\u8cc8\u653f\u662f\u56b4\u82db\u7684\u5112\u5bb6\u5b78\u8005\uff0c\u7121\u6cd5\u7406\u89e3\u5152\u5b50\u3002\u5bf6\u7389\u4e0d\u8b80\u79d1\u8209\u4e4b\u66f8\uff0c\u53ea\u8b80\u50b3\u5947\u8a69\u8a5e\uff1b\u4e0d\u8ffd\u6c42\u529f\u540d\uff0c\u53ea\u6190\u60dc\u843d\u82b1\uff1b\u5c0d\u50d5\u4eba\u5bec\u539a\uff0c\u5c0d\u8ca7\u8005\u4ee5\u5144\u5f1f\u76f8\u5f85\u3002\u7576\u8b20\u8a00\u50b3\u4f86\u2014\u2014\u6709\u4eba\u8aa3\u884a\u5bf6\u7389\u8207\u512a\u4f36\u3001\u4e0b\u8ce4\u4e4b\u4eba\u6709\u67d3\u2014\u2014\u5eb6\u6bcd\u8d99\u59e8\u5a18\u66f4\u5f9e\u4e2d\u6311\u64a5\uff0c\u8cc8\u653f\u61a4\u800c\u89aa\u624b\u6301\u677f\u6bd2\u6253\u5bf6\u7389\uff0c\u76f4\u81f3\u8840\u8089\u6a21\u7cca\u3002\u4e09\u65e5\u591c\u660f\u8ff7\u4e0d\u9192\u3002\u9edb\u7389\u524d\u4f86\u7167\u6599\uff0c\u6dda\u5982\u96e8\u4e0b\u3002\u90a3\u4e00\u65e5\u4e8c\u4eba\u76f8\u5c0d\u7121\u8a00\uff0c\u76ee\u5149\u4ea4\u532f\u2014\u2014\u5f7c\u6b64\u4ea4\u51fa\u4e86\u5f9e\u672a\u6709\u904e\u7684\u5fc3\u610f\u3002",
+      pinyin: "ji\u01ce zh\u00e8ng sh\u00ec y\u00e1n k\u0113 de r\u00fa ji\u0101 xu\u00e9 zh\u011b \uff0c w\u00fa f\u01ce l\u01d0 ji\u011b \u00e9r zi \u3002 b\u01ceo y\u00f9 b\u00f9 d\u00fa k\u0113 j\u01d4 zh\u012b sh\u016b \uff0c zh\u01d0 d\u00fa chu\u00e1n q\u00ed sh\u012b c\u00ed \uff1b b\u00f9 zhu\u012b qi\u00fa g\u014dng m\u00edng \uff0c zh\u01d0 li\u00e1n x\u012b lu\u00f2 hu\u0101 \uff1b du\u00ec p\u00fa r\u00e9n ku\u0101n h\u00f2u \uff0c du\u00ec p\u00edn zh\u011b y\u01d0 xi\u014dng d\u00ec xi\u0101ng d\u00e0i \u3002 d\u0101ng y\u00e1o y\u00e1n chu\u00e1n l\u00e1i \u2014 \u2014 y\u01d2u r\u00e9n w\u016b mi\u00e8 b\u01ceo y\u00f9 y\u01d4 y\u014du l\u00edng \u3001 xi\u00e0 ji\u00e0n zh\u012b r\u00e9n y\u01d2u r\u01cen \u2014 \u2014 sh\u00f9 m\u01d4 zh\u00e0o y\u00ed ni\u00e1ng g\u00e8ng c\u00f3ng zh\u014dng ti\u0101o b\u014d \uff0c ji\u01ce zh\u00e8ng f\u00e8n \u00e9r q\u012bn sh\u01d2u ch\u00ed b\u01cen d\u00fa d\u01ce b\u01ceo y\u00f9 \uff0c zh\u00ed zh\u00ec xu\u00e8 r\u00f2u m\u00f3 h\u00fa \u3002 s\u0101n r\u00ec y\u00e8 h\u016bn m\u00ed b\u00f9 x\u01d0ng \u3002 d\u00e0i y\u00f9 qi\u00e1n l\u00e1i zh\u00e0o li\u00e0o \uff0c l\u00e8i r\u00fa y\u01d4 xi\u00e0 \u3002 n\u00e0 y\u012b r\u00ec \u00e8r r\u00e9n xi\u0101ng du\u00ec w\u00fa y\u00e1n \uff0c m\u00f9 gu\u0101ng ji\u0101o hu\u00ec \u2014 \u2014 b\u01d0 c\u01d0 ji\u0101o ch\u016b le c\u00f3ng w\u00e8i y\u01d2u gu\u00f2 de x\u012bn y\u00ec \u3002",
+      img: 'assets/images/page_09.png',
+      audioEn: 'assets/audio/en/page_09.mp3',
+      audioZh: 'assets/audio/zh/page_09.mp3',
+    },
+
+    {
+      id: 10,
+      titleEn: "A Marriage of Illusions",
+      titleZh: "\u6389\u5305\u8a08",
+      en: "The family's debts are mounting and Lady Wang has decided: Baoyu must marry Xue Baochai, whose quiet virtue and family wealth offer salvation. To secure him against the one person he truly loves \u2014 the sickly, unpredictable Daiyu \u2014 Lady Wang authorizes a scheme. On the wedding day, Baoyu is told he is marrying Daiyu. When the veil is lifted in the bridal chamber, the face beneath it is Baochai's. Daiyu, meanwhile, summons Baochai once and listens to her explanation with silent courtesy. That night, coughing blood into her handkerchief, Daiyu burns the poems she has written for Baoyu and dies \u2014 alone, before either of them can see her. She is nineteen years old. The deceived marriage leaves Baoyu bewildered, then bitter. Years will pass before he stops visiting Daiyu's empty rooms.",
+      zh: "\u50b5\u52d9\u7e8f\u8eab\uff0c\u738b\u592b\u4eba\u5b9a\u4e0b\u8a08\u7b56\uff1a\u5bf6\u7389\u5a36\u859b\u5bf6\u91f5\uff0c\u7aef\u5e84\u5bcc\u8cb4\uff0c\u6216\u53ef\u633d\u6551\u5bb6\u65cf\u3002\u70ba\u65b7\u7d55\u5bf6\u7389\u8207\u9edb\u7389\u4e4b\u60c5\uff0c\u5979\u5b9a\u4e0b\u6389\u5305\u4e4b\u8a08\u3002\u6d1e\u623f\u4e4b\u591c\uff0c\u5bf6\u7389\u6380\u958b\u84cb\u982d\u2014\u2014\u537b\u898b\u5bf6\u91f5\u7684\u81c9\u3002\u9edb\u7389\u7576\u591c\u711a\u6bc0\u8a69\u7a3f\uff0c\u54b3\u8840\u800c\u4ea1\uff0c\u5e74\u50c5\u5341\u4e5d\u3002\u65b0\u5a5a\u53ea\u63db\u4f86\u5bf6\u7389\u7684\u60d8\u7136\u8207\u61a4\u61e3\u3002\u5f80\u5f8c\u6578\u5e74\uff0c\u4ed6\u4ecd\u5e38\u53bb\u9edb\u7389\u7a7a\u5ba4\u3002",
+      pinyin: "zh\u00e0i w\u00f9 ch\u00e1n sh\u0113n \uff0c w\u00e1ng f\u016b r\u00e9n d\u00ecng xi\u00e0 j\u00ec c\u00e8 \uff1a b\u01ceo y\u00f9 q\u01d4 xu\u0113 b\u01ceo ch\u0101i \uff0c du\u0101n zhu\u0101ng f\u00f9 gu\u00ec \uff0c hu\u00f2 k\u011b w\u01cen ji\u00f9 ji\u0101 z\u00fa \u3002 w\u00e8i du\u00e0n ju\u00e9 b\u01ceo y\u00f9 y\u01d4 d\u00e0i y\u00f9 zh\u012b q\u00edng \uff0c t\u0101 d\u00ecng xi\u00e0 di\u00e0o b\u0101o zh\u012b j\u00ec \u3002 d\u00f2ng f\u00e1ng zh\u012b y\u00e8 \uff0c b\u01ceo y\u00f9 xi\u0101n k\u0101i g\u00e0i t\u00f3u \u2014 \u2014 qu\u00e8 ji\u00e0n b\u01ceo ch\u0101i de li\u01cen \u3002 d\u00e0i y\u00f9 d\u0101ng y\u00e8 f\u00e9n hu\u01d0 sh\u012b g\u01ceo \uff0c k\u00e9 xu\u00e8 \u00e9r w\u00e1ng \uff0c ni\u00e1n j\u01d0n sh\u00ed ji\u01d4 \u3002 x\u012bn h\u016bn zh\u01d0 hu\u00e0n l\u00e1i b\u01ceo y\u00f9 de w\u01ceng r\u00e1n y\u01d4 f\u00e8n m\u00e8n \u3002 w\u01ceng h\u00f2u sh\u00f9 ni\u00e1n \uff0c t\u0101 r\u00e9ng ch\u00e1ng q\u00f9 d\u00e0i y\u00f9 k\u014dng sh\u00ec \u3002",
+      img: 'assets/images/page_10.png',
+      audioEn: 'assets/audio/en/page_10.mp3',
+      audioZh: 'assets/audio/zh/page_10.mp3',
+    },
+
+    {
+      id: 11,
+      titleEn: "The Fall of the House of Jia",
+      titleZh: "\u8cc8\u5e9c\u88ab\u6284",
+      en: "The reasons for the Jia family's ruin are many: years of expenditure that outran income, Xifeng's secret profiteering that came close to embezzlement, Baoyu's refusal to pursue the examinations that would have sustained the family's prestige, and, above all, an Imperial edict. One morning the household wakes to find the compound surrounded by soldiers. The Emperor has ordered the confiscation of the family's property and the arrest of Jia She, the elder branch head. Within weeks the silver is gone, the lands are seized, the servants dismissed. Grandmother Jia, the Matriarch, distributes her life-savings among the family and dies a few days later. Baoyu's poetry friends scatter. The young women of the Twelve Beauties \u2014 married off, sold, widowed, or dead \u2014 are scattered across the empire. The Grand View Garden, built to honor an Imperial Consort, echoes with empty footsteps.",
+      zh: "\u8cc8\u5e9c\u4e4b\u6557\u7531\u4f86\u5df2\u4e45\uff1a\u5165\u4e0d\u6577\u51fa\u3001\u7199\u9cf3\u653e\u50b5\u7a4d\u5f0a\u3001\u5bf6\u7389\u4e0d\u80af\u79d1\u8003\uff0c\u4e43\u81f3\u7687\u4e0a\u7684\u4e00\u9053\u8056\u65e8\u3002\u4e00\u65e5\u6e05\u6668\uff0ccompound\u88ab\u5b98\u5175\u5305\u570d\uff0c\u5bb6\u7522\u6284\u6c92\uff0c\u8cc8\u8d66\u88ab\u6355\u3002\u6578\u5468\u4e4b\u5167\uff0c\u767d\u9280\u6563\u76e1\uff0c\u7530\u5712\u5145\u516c\uff0c\u50d5\u4eba\u9063\u6563\u3002\u8cc8\u6bcd\u6563\u76e1\u7a4d\u84c4\uff0c\u6578\u65e5\u5f8c\u53bb\u4e16\u3002\u5341\u4e8c\u91f5\u6216\u5ac1\u3001\u6216\u8ce3\u3001\u6216\u5be1\u3001\u6216\u4ea1\uff0c\u661f\u6563\u56db\u65b9\u3002\u5927\u89c0\u5712\u4e2d\uff0c\u7a7a\u9918\u8173\u6b65\u56de\u8072\u3002",
+      pinyin: "ji\u01ce f\u01d4 zh\u012b b\u00e0i y\u00f3u l\u00e1i y\u01d0 ji\u01d4 \uff1a r\u00f9 b\u00f9 f\u016b ch\u016b \u3001 x\u012b f\u00e8ng f\u00e0ng zh\u00e0i j\u012b b\u00ec \u3001 b\u01ceo y\u00f9 b\u00f9 k\u011bn k\u0113 k\u01ceo \uff0c n\u01cei zh\u00ec hu\u00e1ng sh\u00e0ng de y\u012b d\u00e0o sh\u00e8ng zh\u01d0 \u3002 y\u012b r\u00ec q\u012bng ch\u00e9n \uff0c c o m p o u n d b\u00e8i gu\u0101n b\u012bng b\u0101o w\u00e9i \uff0c ji\u0101 ch\u01cen ch\u0101o m\u00e9i \uff0c ji\u01ce sh\u00e8 b\u00e8i b\u01d4 \u3002 sh\u00f9 zh\u014du zh\u012b n\u00e8i \uff0c b\u00e1i y\u00edn s\u00e0n j\u01d0n \uff0c ti\u00e1n yu\u00e1n ch\u014dng g\u014dng \uff0c p\u00fa r\u00e9n qi\u01cen s\u00e0n \u3002 ji\u01ce m\u01d4 s\u00e0n j\u01d0n j\u012b x\u00f9 \uff0c sh\u00f9 r\u00ec h\u00f2u q\u00f9 sh\u00ec \u3002 sh\u00ed \u00e8r ch\u0101i hu\u00f2 ji\u00e0 \u3001 hu\u00f2 m\u00e0i \u3001 hu\u00f2 gu\u01ce \u3001 hu\u00f2 w\u00e1ng \uff0c x\u012bng s\u00e0n s\u00ec f\u0101ng \u3002 d\u00e0 gu\u0101n yu\u00e1n zh\u014dng \uff0c k\u014dng y\u00fa ji\u01ceo b\u00f9 hu\u00ed sh\u0113ng \u3002",
+      img: 'assets/images/page_11.png',
+      audioEn: 'assets/audio/en/page_11.mp3',
+      audioZh: 'assets/audio/zh/page_11.mp3',
+    },
+
+    {
+      id: 12,
+      titleEn: "Awakening",
+      titleZh: "\u767d\u832b\u832b\u5927\u5730\u771f\u4e7e\u6de8",
+      en: "When the trial is over and the family has been reduced to penury, Jia Baoyu simply walks out. One night he leaves the ruined compound barefoot through the snow, carrying nothing, accompanied only by a madman singing a nonsense song. His father thinks him dead or mad. His mother weeps. The novel's final image is a vast white landscape \u2014 snow has covered the city \u2014 and beside a naked stone two figures stand watching Baoyu go: the Buddhist monk and the Taoist priest from the opening pages, come to reclaim the Stone. The novel has returned to where it began. The couplet on the archway foretold it all along: truth becomes fiction, fiction becomes truth, and in the end the only thing remaining is the white emptiness of snow on the ground. 'A red dust dream,' Baoyu's father whispers, and the snow keeps falling.",
+      zh: "\u6284\u5bb6\u4e4b\u5f8c\uff0c\u8cc8\u5bf6\u7389\u4e00\u591c\u4e4b\u9593\u96e2\u53bb\uff0c\u8d64\u8db3\u8e0f\u96ea\u800c\u53bb\uff0c\u96bb\u8eab\u96a8\u4e00\u760b\u5b50\u6b4c\u884c\u3002\u7236\u89aa\u4ee5\u70ba\u4ed6\u5df2\u760b\u6216\u5df2\u6b7b\uff0c\u6bcd\u4eb2\u54c0\u75db\u6b32\u7d55\u3002\u5c0f\u8aaa\u7684\u6700\u7d42\u756b\u9762\u662f\u767d\u832b\u832b\u5927\u5730\u2014\u2014\u5927\u96ea\u8986\u84cb\u4e86\u6574\u5ea7\u57ce\u3002\u77f3\u982d\u65c1\uff0c\u958b\u7bc7\u7684\u50e7\u4eba\u4e0e\u9053\u58eb\u73fe\u8eab\uff0c\u8981\u63a5\u56de\u90a3\u584a\u77f3\u982d\u3002\u4e00\u5207\u56de\u5230\u8d77\u9ede\u3002\u5c0d\u806f\u65e9\u5df2\u9810\u8a00\uff1a\u771f\u4f5c\u5047\u6642\u5047\u4ea6\u771f\uff0c\u7121\u70ba\u6709\u8655\u6709\u9084\u7121\u3002\u6700\u5f8c\u53ea\u5269\u4e0b\u6f54\u767d\u7684\u5927\u96ea\u3002",
+      pinyin: "ch\u0101o ji\u0101 zh\u012b h\u00f2u \uff0c ji\u01ce b\u01ceo y\u00f9 y\u012b y\u00e8 zh\u012b ji\u0101n l\u00ed q\u00f9 \uff0c ch\u00ec z\u00fa t\u00e0 xu\u011b \u00e9r q\u00f9 \uff0c zh\u012b sh\u0113n su\u00ed y\u012b f\u0113ng zi g\u0113 x\u00edng \u3002 f\u00f9 q\u012bn y\u01d0 w\u00e8i t\u0101 y\u01d0 f\u0113ng hu\u00f2 y\u01d0 s\u01d0 \uff0c m\u01d4 q\u012bn \u0101i t\u00f2ng y\u00f9 ju\u00e9 \u3002 xi\u01ceo shu\u014d de zu\u00ec zh\u014dng hu\u00e0 mi\u00e0n sh\u00ec b\u00e1i m\u00e1ng m\u00e1ng d\u00e0 d\u00ec \u2014 \u2014 d\u00e0 xu\u011b f\u00f9 g\u00e0i le zh\u011bng zu\u00f2 ch\u00e9ng \u3002 sh\u00ed t\u00f3u p\u00e1ng \uff0c k\u0101i pi\u0101n de s\u0113ng r\u00e9n y\u01d4 d\u00e0o sh\u00ec xi\u00e0n sh\u0113n \uff0c y\u00e0o ji\u0113 hu\u00ed n\u00e0 ku\u00e0i sh\u00ed t\u00f3u \u3002 y\u012b qi\u00e8 hu\u00ed d\u00e0o q\u01d0 di\u01cen \u3002 du\u00ec li\u00e1n z\u01ceo y\u01d0 y\u00f9 y\u00e1n \uff1a zh\u0113n zu\u00f2 ji\u01ce sh\u00ed ji\u01ce y\u00ec zh\u0113n \uff0c w\u00fa w\u00e8i y\u01d2u ch\u00f9 y\u01d2u h\u00e1i w\u00fa \u3002 zu\u00ec h\u00f2u zh\u01d0 sh\u00e8ng xi\u00e0 ji\u00e9 b\u00e1i de d\u00e0 xu\u011b \u3002",
+      img: 'assets/images/page_12.png',
+      audioEn: 'assets/audio/en/page_12.mp3',
+      audioZh: 'assets/audio/zh/page_12.mp3',
+    }
+];
+
+let state = {
+  page: 0,          // 0-indexed
+  lang: 'zh',       // 'zh' | 'en'
+  autoplay: false,
+  coverShown: true,
+};
+
+// Restore from localStorage
+(function loadState() {
+  try {
+    const saved = JSON.parse(localStorage.getItem('hlm_state') || 'null');
+    if (saved) Object.assign(state, saved);
+  } catch(e){}
+})();
+
+const audioEl  = document.getElementById('audioEl');
+const playBtn  = document.getElementById('playBtn');
+const progFill = document.getElementById('progressFill');
+const tCur     = document.getElementById('timeCurrent');
+const tDur     = document.getElementById('timeDuration');
+const rail     = document.getElementById('audioRail');
+const toast    = document.getElementById('nextToast');
+
+/* ── Rendering ────────────────────────────────────────────────────────── */
+function romanNumeral(n) {
+  const chinese = ['壹','貳','參','肆','伍','陸','柒','捌','玖','拾','拾壹','拾貳'];
+  return chinese[n] || String(n+1);
+}
+
+function fmtTime(s) {
+  if (!isFinite(s)) return '0:00';
+  const m = Math.floor(s/60), sec = Math.floor(s%60);
+  return m + ':' + String(sec).padStart(2,'0');
+}
+
+function renderPages() {
+  const container = document.getElementById('pagesContainer');
+  container.innerHTML = pages.map((p, i) => `
+<article class="story-page" id="page${i}" data-idx="${i}">
+  <div class="page-header">
+    <div class="page-num">${romanNumeral(i)}</div>
+    <div class="page-titles">
+      <span class="en-subtitle">${i+1} / ${TOTAL}</span>
+      <span class="zh-title">${p.titleZh}</span>
+      <h2>${p.titleEn}</h2>
+    </div>
+  </div>
+
+  <div class="page-illu-wrap">
+    <img src="${p.img}" alt="Gongbi illustration — ${p.titleEn}" loading="lazy"
+         onerror="this.style.background='var(--sg-surface-alt)';this.style.minHeight='200px';">
+    <div class="illu-caption" lang="zh">工筆 · gongbi · 工筆畫</div>
+  </div>
+
+  <hr class="brush-divider">
+
+  <div id="langArea_${i}">
+    <div class="lang-en" data-lang="en">
+      <p class="narrative-en">${escapeHtml(p.en)}</p>
+    </div>
+    <div class="lang-zh hidden" data-lang="zh">
+      <p class="narrative-zh">${escapeHtml(p.zh)}</p>
+      <div class="pinyin-block">${escapeHtml(p.pinyin)}</div>
+    </div>
+  </div>
+</article>`).join('');
+}
+
+function escapeHtml(s) {
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+/* ── Navigation ───────────────────────────────────────────────────────── */
+function showPage(idx) {
+  document.querySelectorAll('.story-page').forEach(el => el.classList.remove('active'));
+  const page = document.getElementById('page' + idx);
+  if (page) page.classList.add('active');
+
+  document.getElementById('pageIndicator').textContent =
+    romanNumeral(idx) + ' / ' + romanNumeral(TOTAL - 1);
+
+  state.page = idx;
+  saveState();
+  loadTrack();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function nextPage() {
+  if (state.page < TOTAL - 1) showPage(state.page + 1);
+  else endStory();
+}
+function prevPage() {
+  if (state.page > 0) showPage(state.page - 1);
+}
+function endStory() {
+  document.getElementById('story').classList.add('hidden');
+  document.getElementById('credits').classList.remove('hidden');
+  document.getElementById('audioRail').classList.add('hidden');
+  stopPlay();
+  state.coverShown = false; saveState();
+}
+
+function goCover() {
+  document.getElementById('credits').classList.add('hidden');
+  document.getElementById('story').classList.add('hidden');
+  document.getElementById('cover').classList.remove('hidden');
+  document.getElementById('audioRail').classList.add('hidden');
+  stopPlay();
+  state.coverShown = true; saveState();
+}
+
+function begin() {
+  document.getElementById('cover').classList.add('hidden');
+  document.getElementById('credits').classList.add('hidden');
+  document.getElementById('story').classList.remove('hidden');
+  document.getElementById('audioRail').classList.remove('hidden');
+  state.coverShown = false;
+  if (state.page >= TOTAL) state.page = 0;
+  showPage(state.page);
+  if (state.autoplay) startPlay();
+}
+
+/* ── Language toggle ──────────────────────────────────────────────────── */
+function applyLang() {
+  document.querySelectorAll('.lang-en').forEach(el => {
+    el.classList.toggle('hidden', state.lang !== 'en');
+  });
+  document.querySelectorAll('.lang-zh').forEach(el => {
+    el.classList.toggle('hidden', state.lang !== 'zh');
+  });
+  document.getElementById('langBtn').textContent = state.lang === 'zh' ? '中 / EN' : 'EN / 中';
+  saveState();
+}
+
+function toggleLang() {
+  state.lang = state.lang === 'zh' ? 'en' : 'zh';
+  applyLang();
+  loadTrack();
+  if (state.autoplay) startPlay();
+}
+
+/* ── Audio ────────────────────────────────────────────────────────────── */
+function loadTrack() {
+  const p = pages[state.page];
+  const src = state.lang === 'zh' ? p.audioZh : p.audioEn;
+  if (audioEl.src !== src) {
+    audioEl.src = src;
+    audioEl.load();
+  }
+}
+
+function togglePlay() {
+  if (audioEl.paused) startPlay();
+  else pausePlay();
+}
+function startPlay() {
+  audioEl.play().catch(()=>{});
+}
+function pausePlay() {
+  audioEl.pause();
+}
+function stopPlay() {
+  audioEl.pause();
+  audioEl.currentTime = 0;
+}
+
+audioEl.addEventListener('play',  () => { rail.classList.add('playing');    playBtn.textContent = '⏸'; });
+audioEl.addEventListener('pause', () => { rail.classList.remove('playing'); playBtn.textContent = '▶'; });
+audioEl.addEventListener('ended', () => {
+  rail.classList.remove('playing');
+  playBtn.textContent = '▶';
+  // Autoplay → advance
+  if (state.autoplay) {
+    if (state.page < TOTAL - 1) {
+      toast.classList.add('show');
+      setTimeout(() => {
+        toast.classList.remove('show');
+        nextPage();
+        startPlay();
+      }, 900);
+    } else {
+      state.autoplay = false;
+      updateAutoplayBtn();
+      saveState();
+    }
+  }
+});
+
+audioEl.addEventListener('timeupdate', () => {
+  if (audioEl.duration) {
+    const pct = (audioEl.currentTime / audioEl.duration) * 100;
+    progFill.style.width = pct + '%';
+    tCur.textContent  = fmtTime(audioEl.currentTime);
+    tDur.textContent  = fmtTime(audioEl.duration);
+  }
+});
+
+function seek(e) {
+  const rect = e.currentTarget.getBoundingClientRect();
+  const pct = (e.clientX - rect.left) / rect.width;
+  if (audioEl.duration) audioEl.currentTime = pct * audioEl.duration;
+}
+
+/* ── Autoplay ─────────────────────────────────────────────────────────── */
+function toggleAutoplay() {
+  state.autoplay = !state.autoplay;
+  if (state.autoplay) startPlay();
+  updateAutoplayBtn();
+  saveState();
+}
+function updateAutoplayBtn() {
+  document.getElementById('autoplayBtn').textContent = state.autoplay ? '🔁' : '▶';
+  document.getElementById('autoplayBtn').classList.toggle('sg-btn--solid', state.autoplay);
+}
+function saveState() {
+  try { localStorage.setItem('hlm_state', JSON.stringify(state)); } catch(e){}
+}
+
+/* ── Keyboard shortcuts ───────────────────────────────────────────────── */
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight') nextPage();
+  if (e.key === 'ArrowLeft')  prevPage();
+  if (e.key === ' ')         { e.preventDefault(); togglePlay(); }
+  if (e.key === 'l' || e.key === 'L') toggleLang();
+  if (e.key === 'a') toggleAutoplay();
+});
+
+/* ── Init ─────────────────────────────────────────────────────────────── */
+renderPages();
+applyLang();
+updateAutoplayBtn();
+
+if (state.coverShown) {
+  document.getElementById('cover').classList.remove('hidden');
+  document.getElementById('story').classList.add('hidden');
+  document.getElementById('credits').classList.add('hidden');
+} else if (state.page >= TOTAL) {
+  goCover();
+} else {
+  document.getElementById('cover').classList.add('hidden');
+  document.getElementById('story').classList.remove('hidden');
+  document.getElementById('credits').classList.add('hidden');
+  showPage(state.page);
+}
+</script>
+</body>
+</html>

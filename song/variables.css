@@ -1,0 +1,92 @@
+/* ═══════════════════════════════════════════
+   SONG DESIGN SYSTEM — Design Tokens
+   宋设计系统 · 变量（双主题）
+   ═══════════════════════════════════════════ */
+
+:root {
+  /* ─── Named Colors (stay constant) ─── */
+  --sg-tianqing: #7BA7BC;
+  --sg-fenqing: #8FB8A5;
+  --sg-yuebai: #C8D8E4;
+  --sg-dai: #4A4266;
+  --sg-chahe: #8B6F47;
+  --sg-ouhe: #D4A8B0;
+  --sg-fei: #C86464;
+
+  /* ─── Backgrounds (Light) ─── */
+  --sg-bg: #F5F0EB;
+  --sg-bg-deep: #EDE8E2;
+  --sg-surface: #FAF8F5;
+  --sg-surface-alt: #F0EBE4;
+
+  /* ─── Text (Light) ─── */
+  --sg-ink: #2C2420;
+  --sg-ink-wash: #6B5E52;
+  --sg-ink-faint: #9B8E82;
+  --sg-ink-ghost: #C4B8AC;
+
+  /* ─── Borders ─── */
+  --sg-border: rgba(44, 36, 32, 0.06);
+  --sg-border-hover: rgba(44, 36, 32, 0.12);
+
+  /* ─── Shadows ─── */
+  --sg-shadow-card: 0 4px 20px rgba(44, 36, 32, 0.06);
+  --sg-shadow-hover: 0 8px 30px rgba(44, 36, 32, 0.10);
+
+  /* ─── Background Effects ─── */
+  --sg-ink-wash-bg:
+    radial-gradient(ellipse at 20% 30%, rgba(123,167,188,0.06) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 70%, rgba(143,184,165,0.05) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 50%, rgba(212,168,176,0.03) 0%, transparent 50%),
+    #F5F0EB;
+
+  --sg-mountain-fill: rgba(123,167,188,0.08);
+  --sg-mountain-far: rgba(123,167,188,0.04);
+
+  /* ─── Component Colors ─── */
+  --sg-shimmer-highlight: rgba(255,255,255,0.5);
+  --sg-track-bg: rgba(44, 36, 32, 0.05);
+  --sg-toggle-bg: #EDE8E2;
+  --sg-toggle-dot: #7BA7BC;
+}
+
+/* ─── Dark Theme ─── */
+[data-theme="dark"] {
+  --sg-tianqing: #6A9FB8;
+  --sg-fenqing: #7BA898;
+  --sg-yuebai: #B0C0D0;
+  --sg-dai: #7A7090;
+  --sg-chahe: #A8885C;
+  --sg-ouhe: #B87888;
+  --sg-fei: #C86464;
+
+  --sg-bg: #0C0C12;
+  --sg-bg-deep: #0A0A10;
+  --sg-surface: #1A1A24;
+  --sg-surface-alt: #14141C;
+
+  --sg-ink: #D8D0C4;
+  --sg-ink-wash: #8A7E72;
+  --sg-ink-faint: #5A5248;
+  --sg-ink-ghost: #3A3230;
+
+  --sg-border: rgba(216, 208, 196, 0.06);
+  --sg-border-hover: rgba(216, 208, 196, 0.12);
+
+  --sg-shadow-card: 0 4px 20px rgba(0, 0, 0, 0.3);
+  --sg-shadow-hover: 0 8px 30px rgba(0, 0, 0, 0.4);
+
+  --sg-ink-wash-bg:
+    radial-gradient(ellipse at 20% 30%, rgba(106,159,184,0.04) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 70%, rgba(123,168,152,0.03) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 50%, rgba(184,120,136,0.025) 0%, transparent 50%),
+    #0C0C12;
+
+  --sg-mountain-fill: rgba(106,159,184,0.06);
+  --sg-mountain-far: rgba(106,159,184,0.03);
+
+  --sg-shimmer-highlight: rgba(255,255,255,0.1);
+  --sg-track-bg: rgba(216, 208, 196, 0.05);
+  --sg-toggle-bg: #1A1A24;
+  --sg-toggle-dot: #6A9FB8;
+}
